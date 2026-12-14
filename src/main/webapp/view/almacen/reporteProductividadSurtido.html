@@ -1,0 +1,72 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Reporte productividad surtido</h2>
+        <p class="lead">Datos para el Repote de productividad</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="parametros">
+                <h4 class="mb-3">Par&aacute;metros</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>Compa&ntilde;ia</label>
+                        <select class="form-control" name="compania" required>
+                        </select>
+                        <div class="invalid-feedback">
+                            La <strong>compa&ntilde;ia</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Fecha Inicial</label>
+                        <input type="date" class="form-control" name="fechainicial" required>
+                        <div class="invalid-feedback">
+                            La <strong>fecha inicial</strong> es requerida.
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Fecha Final</label>
+                        <input type="date" class="form-control" name="fechafinal" required>
+                        <div class="invalid-feedback">
+                            La <strong>fecha final</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <div class="form-group row pull-right">
+                <div class="col-sm-12">
+                    <button class="btn btn-outline-primary" id="btn-reporte"
+                        onclick="generarReporte(); return false;">
+                        <span class="fa fa-print"></span> Surtidor&nbsp;&nbsp;&nbsp;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <div class="form-group row pull-right">
+                <div class="col-sm-12">
+                    <button class="btn btn-outline-primary" id="btn-reporte"
+                        onclick="generarReporteII(); return false;">
+                        <span class="fa fa-print"></span> Verificador
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

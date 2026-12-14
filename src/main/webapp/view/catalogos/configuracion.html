@@ -1,0 +1,288 @@
+<div class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div id="catalogo-block" class="block block-rounded">
+                <div class="block-header block-header-default">
+                    <h3 class="block-title">Configuraci&oacute;n <!-- small>Subtitle</small --></h3>
+                    <div class="block-options">
+                        <button type="button" class="btn-block-option" onclick="Codebase.block('fullscreen_toggle', '#catalogo-block');">
+                            <i class="si si-size-fullscreen"></i>
+                        </button>
+                        <button type="button" class="btn-block-option"
+                                onclick="Codebase.block('content_toggle', '#catalogo-block');
+                                        var $arrow = $('#catalogo-block-arrow');
+                                        var isArrowUp = $arrow.hasClass('si-arrow-up');
+                                        $arrow.removeClass(isArrowUp ? 'si-arrow-up' : 'si-arrow-down');
+                                        $arrow.addClass(isArrowUp ? 'si-arrow-down' : 'si-arrow-up');">
+                            <i id="catalogo-block-arrow" class="si si-arrow-up"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="block-content">
+                    <form id="datos-form">
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <label class="form-label">Compa&ntilde;ia</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend w-md-30 col-lg-2">
+                                        <input type="text" class="form-control key-input" name="compania" disabled required>
+                                    </div>
+                                    <div class="w-md-70 col-lg-10">
+                                        <input type="text" class="form-control" name="razonsocial" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--<div class="row">
+                            <div class="col-12">
+                                <div class="mb-4">
+                                    <label class="form-label" for="almacen">Almac&eacute;n</label>
+                                    <select class="form-control js-select2" id="almacen" name="almacen">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>-->
+                    </form>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="nav nav-tabs nav-tabs-block" role="tablist">
+                                <li class="nav-item border border-1 rounded rounded-1">
+                                    <button type="button" class="nav-link active" id="1ra-impresora-tab-tab" data-bs-toggle="tab" data-bs-target="#1ra-impresora-tab" role="tab" aria-controls="1ra-impresora-tab" aria-selected="true">
+                                        1ra Impresora
+                                    </button>
+                                </li>
+                                <li class="nav-item border border-1 rounded rounded-1">
+                                    <button type="button" class="nav-link" id="2da-impresora-tab-tab" data-bs-toggle="tab" data-bs-target="#2da-impresora-tab" role="tab" aria-controls="2da-impresora-tab" aria-selected="false">
+                                        2da Impresora
+                                    </button>
+                                </li>
+                                <li class="nav-item border border-1 rounded rounded-1">
+                                    <button type="button" class="nav-link" id="diario-tab-tab" data-bs-toggle="tab" data-bs-target="#diario-tab" role="tab" aria-controls="diario-tab" aria-selected="false">
+                                        Diario
+                                    </button>
+                                </li>
+                            </ul>
+                            <form id="configuracion-form">
+                                <div class="block-content tab-content border border-1 rounded rounded-1">
+                                    <div class="tab-pane active" id="1ra-impresora-tab" role="tabpanel" aria-labelledby="1ra-impresora-tab-tab">
+                                        <h5 class="fw-semibold">1ra Impresi&oacute;n de Etiqueta</h5>
+                                        <div class="row mb-4">
+                                            <div class="col-8">
+                                                <label>Impresora Activa:&nbsp;</label>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" name="1ra_activa">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row" id="div-1ra-impresoraactiva">
+                                            <div class="col-12">
+                                                <div class="row mb-4">
+                                                    <div class="col-8">
+                                                        <label>Formato de Impresi&oacute;n:&nbsp;</label>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <select class="form-control" name="1ra_etiquetapaquete">
+                                                            <option value="ZPL">Etiqueta ZPL</option>
+                                                            <option value="PDF">Documento PDF</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row" id="div-1ra-etiquetapaquete-zpl">
+                                                    <div class="col-12">
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Impresi&oacute;n v&iacute;a Archivo:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="1ra_etiquetapaquete_zpl_archivo">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Impresi&oacute;n v&iacute;a Servidor:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="1ra_etiquetapaquete_zpl_servidor">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4" id="div-etiquetapaquete-zpl-servidor">
+                                                            <div class="col-12">
+                                                                <div class="row mb-1">
+                                                                    <div class="col-8">
+                                                                        <label>IP Impresora:&nbsp;</label>
+                                                                    </div>
+                                                                    <div class="col-4">
+                                                                        <input class="form-control" name="1ra_etiquetapaquete_zpl_impresoraip" type="text">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-1">
+                                                                    <div class="col-8">
+                                                                        <label>Puerto Impresora:&nbsp;</label>
+                                                                    </div>
+                                                                    <div class="col-4">
+                                                                        <input class="form-control" name="1ra_etiquetapaquete_zpl_impresorapuerto" type="text">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Imprimir TAG RFID:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="1ra_etiquetapaquete_zpl_tagrfid">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>N&uacute;mero de copias de Etiqueta:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <select class="form-control" name="1ra_etiquetapaquete_zpl_copias">
+                                                                    <option value="1">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                    <option value="5">5</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane" id="2da-impresora-tab" role="tabpanel" aria-labelledby="2da-impresora-tab-tab">
+                                        <h5 class="fw-semibold">2da Impresi&oacute;n de Etiqueta</h5>
+                                        <div class="row mb-4">
+                                            <div class="col-8">
+                                                <label>Impresora Activa:&nbsp;</label>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" name="2da_activa">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row" id="div-2da-impresoraactiva">
+                                            <div class="col-12">
+                                                <div class="row mb-4">
+                                                    <div class="col-8">
+                                                        <label>Formato de Impresi&oacute;n:&nbsp;</label>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <select class="form-control" name="2da_etiquetapaquete">
+                                                            <option value="ZPL">Etiqueta ZPL</option>
+                                                            <option value="PDF">Documento PDF</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row" id="div-2da-etiquetapaquete-zpl">
+                                                    <div class="col-12">
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Impresi&oacute;n v&iacute;a Archivo:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="2da_etiquetapaquete_zpl_archivo">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Impresi&oacute;n v&iacute;a Servidor:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="2da_etiquetapaquete_zpl_servidor">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4" id="div-etiquetapaquete-zpl-servidor">
+                                                            <div class="col-12">
+                                                                <div class="row mb-1">
+                                                                    <div class="col-8">
+                                                                        <label>IP Impresora:&nbsp;</label>
+                                                                    </div>
+                                                                    <div class="col-4">
+                                                                        <input class="form-control" name="2da_etiquetapaquete_zpl_impresoraip" type="text">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-1">
+                                                                    <div class="col-8">
+                                                                        <label>Puerto Impresora:&nbsp;</label>
+                                                                    </div>
+                                                                    <div class="col-4">
+                                                                        <input class="form-control" name="2da_etiquetapaquete_zpl_impresorapuerto" type="text">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>Imprimir TAG RFID:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <div class="form-check form-switch">
+                                                                    <input class="form-check-input" type="checkbox" name="2da_etiquetapaquete_zpl_tagrfid">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-4">
+                                                            <div class="col-8">
+                                                                <label>N&uacute;mero de copias de Etiqueta:&nbsp;</label>
+                                                            </div>
+                                                            <div class="col-4">
+                                                                <select class="form-control" name="2da_etiquetapaquete_zpl_copias">
+                                                                    <option value="1">1</option>
+                                                                    <option value="2">2</option>
+                                                                    <option value="3">3</option>
+                                                                    <option value="4">4</option>
+                                                                    <option value="5">5</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane" id="diario-tab" role="tabpanel" aria-labelledby="diario-tab-tab">
+                                        <h5 class="fw-semibold">Diario</h5>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="justify-content-center text-end">
+                                <button type="button" class="btn btn-outline-primary" id="btn-regresar" onclick="window.history.back();">
+                                    <span class="fa fa-step-backward" aria-hidden="true"></span>&nbsp;Regresar
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                    <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar Configuraci&oacute;n
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="notify-div" class="block-content block-content-full block-content-sm bg-body-light fs-sm">
+                    Listo.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

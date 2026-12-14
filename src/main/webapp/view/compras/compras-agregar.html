@@ -1,0 +1,137 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Compra</h2>
+        <p class="lead">Datos para agregar la Compra.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="form-agregar" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="proveedor" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="proveedor_razonsocial" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>proveedor</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">C&aacute;lculo de Compra</label>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="calculo" value="VD" required>
+                                </div>
+                            </div>
+                            <div class="col-md-11">
+                                <label>Reposici&oacute;n de Venta del D&iacute;a</label>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="calculo" value="MM" required>
+                                </div>
+                            </div>
+                            <div class="col-md-11">
+                                <label>M&aacute;ximos y M&iacute;nimos</label>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="calculo" value="LI" required>
+                                </div>
+                            </div>
+                            <div class="col-md-11">
+                                <label>Orden de Compra Libre</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Selecci&oacute;n de Productos</label>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="productos" value="T" required checked>
+                                </div>
+                            </div>
+                            <div class="col-md-11">
+                                <label>Todos</label>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="productos" value="L" required>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label>L&iacute;neas</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control" name="lineas" placeholder="" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="productos" value="M" required>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Marcas</label>
+                            </div>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control" name="marcas" placeholder="" value="" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row invisible" id="captura-linea">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">L&iacute;nea</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="linea" placeholder="" value="">
+                            </div>
+                            <input type="text" class="form-control" name="linea_descripcion" placeholder="" value="" readonly>
+                        </div>
+                    </div>
+                </div>
+                <div class="row invisible" id="captura-marca">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Marca</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="marca" placeholder="" value="">
+                            </div>
+                            <input type="text" class="form-control" name="marca_descripcion" placeholder="" value="" readonly>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div id="agregar-notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

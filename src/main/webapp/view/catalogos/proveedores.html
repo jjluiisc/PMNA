@@ -1,0 +1,184 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Proveedores</h2>
+        <p class="lead">Datos para el registro de Proveedores.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="datos" class="needs-validation" novalidate>
+                <input type="hidden" name="idproveedor" id="idproveedor">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>Compa&ntilde;ia</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control key-input" name="compania" disabled required>
+                            </div>
+                            <input type="text" class="form-control" name="compania_razonsocial" disabled="">
+                            <div class="invalid-feedback">
+                                La <strong>Compa&ntilde;ia</strong> es requerida.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-nuevo">
+                                    <span class="fa fa-plus"></span>
+                                </button>
+                            </div>
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-buscar">
+                                    <span class="fa fa-search" aria-hidden="true"></span>&nbsp;Buscar
+                                </button>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="proveedor"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                El <strong>proveedor</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Raz&oacute;n Social</label>
+                        <input type="text" class="form-control text-uppercase" name="razonsocial" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            La <strong>raz&oacute;n social</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>RFC</label>
+                        <input type="text" class="form-control text-uppercase" name="rfc" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            El <strong>RFC</strong> es requerido.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="calle">Calle</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="calle"  placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="interior">No. Interior</label>
+                        <input type="text" class="form-control invalid" name="interior" placeholder="" value="">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="exterior">No. Exterior</label>
+                        <input type="text" class="form-control text-uppercase" name="exterior" placeholder="" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="colonia">Colonia</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="colonia"  placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="localidad">Localidad</label>
+                        <input type="text" class="form-control invalid" name="localidad" placeholder="" value="">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="poblacion">Poblaci&oacute;n</label>
+                        <input type="text" class="form-control text-uppercase" name="poblacion" placeholder="" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="entidadfederativa">Entidad Federativa</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="entidadfederativa"  placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="pais">Pais</label>
+                        <select class="form-control" name="pais" required>
+                            <option value="01">M&eacute;xico</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="codigopostal">C&oacute;digo Postal</label>
+                        <input type="text" class="form-control text-uppercase" name="codigopostal" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            El <strong>C&oacute;digo Postal</strong> no puede estar vac&iacute;o.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="email">Correo Electr&oacute;nico</label>
+                        <div class="input-group invalid">
+                            <input type="email" class="form-control" name="email"  placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Cr&eacute;dito</label>
+                        <select class="form-control" name="credito" required>
+                            <option value="S">Si</option>
+                            <option value="N">No</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            El <strong>Indicador de Cr&eacute;dito</strong> no puede estar vac&iacute;o.
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Plazo</label>
+                        <input type="number" class="form-control t_align_r" name="diasplazo" placeholder="0" value="0" required pattern="\d+">
+                        <div class="invalid-feedback">
+                            Los <strong>d&iacute;ias de plazo</strong> son requeridos, n&uacute;mero entero.
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="saldo">Saldo</label>
+                        <input type="number" class="form-control invalid" name="saldo" placeholder="" value="0" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="limitecredito">Limite credito</label>
+                        <input type="number" class="form-control invalid" name="limitecredito" placeholder="" value="0">
+                    </div>
+                </div>
+                
+            </form>
+            <hr>
+            <div class="space"></div>
+            <div class="row" id="comandos">
+                <div class="col-md-12">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary" id="btn-limpiar">
+                                    <span class="fa fa-eraser" aria-hidden="true"></span>&nbsp;Limpiar
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                    <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cxp"
+                                    onclick="generarReporteCXP(); return false;">
+                                    <span class="fa fa-print"></span> CXP
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="btn-reportes">
+                                    <span class="fa fa-print" aria-hidden="true"></span>&nbsp;Reportes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space"></div>
+            <div id="notificacion">
+                Listo.
+            </div>
+        </div>
+    </div>
+</div>
+

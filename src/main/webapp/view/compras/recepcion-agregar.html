@@ -1,0 +1,78 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Recepci&oacute;n de Mercanc&iacute;a</h2>
+        <p class="lead">Datos para agregar la Recepci&oacute;n de Mercanc&iacute;a.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="form-agregar" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Compra</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control" style="width: 100px;" name="flcompra" placeholder="" value="" required pattern="\d+">
+                            </div>
+                            <input type="text" class="form-control" name="compra_fecha" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>folio de compra</strong> es requerido.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="proveedor" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="proveedor_razonsocial" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>proveedor</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Almacen</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="almacen" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="nombrealmacen" placeholder="" value="" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>almacen</strong> es requerido.
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Detalles</label>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" style="transform: scale(1.5);" type="checkbox" name="pasarcompra">
+                                </div>
+                            </div>
+                            <div class="col-md-11">
+                                <label>&nbsp;Pasar los detalles de la Compra</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div id="agregar-notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

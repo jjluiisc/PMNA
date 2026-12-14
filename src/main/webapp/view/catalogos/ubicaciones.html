@@ -1,0 +1,119 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Ubicaciones</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="datos" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="compania">Compa&ntilde;ia</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control key-input" name="compania" disabled required>
+                            </div>
+                            <input type="text" class="form-control" name="compania_razonsocial" disabled="">
+                            <div class="invalid-feedback">
+                                La <strong>Compa&ntilde;ia</strong> es requerida.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Ubicaci&oacute;n</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-buscar">
+                                    <span class="fa fa-search" aria-hidden="true"></span>&nbsp;Buscar
+                                </button>
+                            </div>
+                            <input type="text" class="form-control" name="ubicacion"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                La clave de la <strong>ubicacion</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <label>Descripci&oacute;n</label>
+                        <input type="text" class="form-control text-uppercase" name="descripcion" placeholder="" value="">
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div class="row" id="comandos">
+                    <div class="col-md-6">
+                        <div class="row" style="vertical-align: bottom;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <button type="button" class="btn btn-outline-secondary" id="btn-carga-ubicaciones">
+                                        <span class="fa fa-upload" aria-hidden="true"></span>&nbsp;Cargar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row pull-right" style="vertical-align: bottom;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-regresar" onclick="window.history.back();">
+                                        <span class="fa fa-step-backward" aria-hidden="true"></span>&nbsp;Regresar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-limpiar">
+                                        <span class="fa fa-eraser" aria-hidden="true"></span>&nbsp;Limpiar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                        <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-borrar">
+                                        <span class="fa fa-remove" aria-hidden="true"></span>&nbsp;Borrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div id="notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="invisible" id="div-carga-ubicaciones">
+        <div class="space"></div>
+        <hr>
+        <div class="row">
+            <div class="col-md-12 order-md-1">
+                <form id="form-carga-ubicaciones" class="needs-validation" novalidate action="CargaInformacion">
+                    <input type="hidden" name="compania">
+                    <input type="hidden" name="usuario">
+                    <input type="hidden" name="tipo" value="ubicaciones">
+                    <h4 class="mb-3">Archivo de Ubicaciones</h4>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label for="archivo">Archivo</label>
+                            <input type="file" class="form-control" id="archivo" name="archivo" required>
+                            <div class="invalid-feedback">
+                                El <strong>archivo</strong> es requerido.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="space"></div>
+                <div class="row pull-right" id="comandos-carga-ubicaciones">
+                    <div class="col-sm-12">
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-primary" id="btn-ejecuta-carga-ubicaciones">
+                                <span class="fa fa-check"></span>&nbsp;Procesa Archivo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

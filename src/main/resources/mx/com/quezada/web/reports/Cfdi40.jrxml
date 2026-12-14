@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Cfdi" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="334"/>
+	<property name="ireport.y" value="0"/>
+	<style name="etiqueta" lineSpacing="Single" fontSize="12" isBold="true" markup="html"/>
+        <style name="header" lineSpacing="Single" fontSize="9" isBold="true"/>
+	<style name="title" lineSpacing="Single" fontSize="13" isBold="true"/>
+	<style name="detail" lineSpacing="Single" fontSize="9"/>
+	<parameter name="logo" class="java.lang.String"/>
+	<field name="razonsocial" class="java.lang.String"/>
+	<field name="rfc" class="java.lang.String"/>
+	<field name="direccion" class="java.lang.String"/>
+	<field name="qr" class="java.lang.String"/>
+	<field name="sello" class="java.lang.String"/>
+	<field name="sellosat" class="java.lang.String"/>
+	<field name="cadenaoriginal" class="java.lang.String"/>
+	<field name="factura" class="java.lang.String"/>
+	<field name="uuid" class="java.lang.String"/>
+	<field name="certificadosat" class="java.lang.String"/>
+	<field name="certificado" class="java.lang.String"/>
+	<field name="fechacertificacion" class="java.lang.String"/>
+	<field name="fechaemision" class="java.lang.String"/>
+	<field name="razonsocialreceptor" class="java.lang.String"/>
+	<field name="rfcreceptor" class="java.lang.String"/>
+	<field name="usocfdi" class="java.lang.String"/>
+	<field name="direccionreceptor" class="java.lang.String"/>
+	<field name="regimenfiscal" class="java.lang.String"/>
+	<field name="lugarexpedicion" class="java.lang.String"/>
+	<field name="formapago" class="java.lang.String"/>
+	<field name="metodopago" class="java.lang.String"/>
+	<field name="numerocuentapago" class="java.lang.String"/>
+	<field name="noidentificacion" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Double"/>
+	<field name="valorunitario" class="java.lang.Double"/>
+	<field name="importe" class="java.lang.Double"/>
+	<field name="impuesto" class="java.lang.String"/>
+	<field name="subtotal" class="java.lang.Double"/>
+	<field name="descuento" class="java.lang.Double"/>
+	<field name="impuestos" class="java.lang.Double"/>
+	<field name="total" class="java.lang.Double"/>
+	<field name="etiquetaiva" class="java.lang.String"/>
+	<field name="totaliva" class="java.lang.Double"/>
+	<field name="etiquetaieps" class="java.lang.String"/>
+	<field name="totalieps" class="java.lang.Double"/>
+	<group name="uuid">
+		<groupExpression><![CDATA[$F{uuid}]]></groupExpression>
+		<groupHeader>
+                    <band splitType="Stretch"/>
+                </groupHeader>
+		<groupFooter>
+                    <band height="86" splitType="Stretch">
+                            <line>
+                                    <reportElement x="0" y="4" width="555" height="1"/>
+                                    <graphicElement>
+                                            <pen lineWidth="1.5" lineStyle="Solid"/>
+                                    </graphicElement>
+                            </line>
+                            <staticText>
+                                    <reportElement x="372" y="8" width="83" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="10" isBold="true"/>
+                                    </textElement>
+                                    <text><![CDATA[SubTotal:]]></text>
+                            </staticText>
+                            <staticText>
+                                    <reportElement x="372" y="22" width="83" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="10" isBold="true"/>
+                                    </textElement>
+                                    <text><![CDATA[Descuento:]]></text>
+                            </staticText>
+                            <textField>
+                                    <reportElement x="332" y="36" width="123" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="10" isBold="true"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.String"><![CDATA[$F{etiquetaieps}]]></textFieldExpression>
+                            </textField>
+                            <textField>
+                                    <reportElement x="332" y="50" width="123" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="10" isBold="true"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.String"><![CDATA[$F{etiquetaiva}]]></textFieldExpression>
+                            </textField>
+                            <staticText>
+                                    <reportElement x="372" y="64" width="83" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="10" isBold="true"/>
+                                    </textElement>
+                                    <text><![CDATA[Total:]]></text>
+                            </staticText>
+                            <textField pattern="$#,##0.00">
+                                    <reportElement style="detail" x="455" y="8" width="100" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="11"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.Double"><![CDATA[$F{subtotal}]]></textFieldExpression>
+                            </textField>
+                            <textField pattern="$#,##0.00">
+                                    <reportElement style="detail" x="455" y="22" width="100" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="11"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.Double"><![CDATA[$F{descuento}]]></textFieldExpression>
+                            </textField>
+                            <textField pattern="$#,##0.00">
+                                    <reportElement style="detail" x="455" y="36" width="100" height="14">
+                                            <printWhenExpression><![CDATA[$F{etiquetaieps}.length()>0]]></printWhenExpression>
+                                    </reportElement>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="11"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.Double"><![CDATA[$F{totalieps}]]></textFieldExpression>
+                            </textField>
+                            <textField pattern="$#,##0.00">
+                                    <reportElement style="detail" x="455" y="50" width="100" height="14">
+                                            <printWhenExpression><![CDATA[$F{etiquetaiva}.length()>0]]></printWhenExpression>
+                                    </reportElement>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="11"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.Double"><![CDATA[$F{totaliva}]]></textFieldExpression>
+                            </textField>
+                            <textField pattern="$#,##0.00">
+                                    <reportElement style="detail" x="455" y="64" width="100" height="14"/>
+                                    <textElement textAlignment="Right" lineSpacing="Single">
+                                            <font size="11"/>
+                                    </textElement>
+                                    <textFieldExpression class="java.lang.Double"><![CDATA[$F{total}]]></textFieldExpression>
+                            </textField>
+                    </band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="18" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="266" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="85" height="45"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{logo}.toString()]]></imageExpression>
+			</image>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="91" y="0" width="464" height="18"/>
+				<textElement lineSpacing="Single" markup="html">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{razonsocial}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="124" y="18" width="132" height="16"/>
+				<textElement lineSpacing="Single" markup="html">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{rfc}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="91" y="51" width="201" height="62"/>
+				<textElement lineSpacing="Single" markup="html">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="etiqueta" x="91" y="18" width="31" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+                                        <font size="12" isBold="true"/>
+                                </textElement>
+				<text><![CDATA[RFC:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="etiqueta" x="91" y="34" width="201" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+                                        <font size="12" isBold="true"/>
+                                </textElement>
+				<text><![CDATA[Domicilio Fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="22" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Factura:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="36" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Folio Fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="64" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Certificado SAT:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="78" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Certificado CFDI:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="92" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fe. Certificacion:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="106" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fe. Emision:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="detail" x="388" y="22" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{factura}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="388" y="36" width="167" height="28"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{uuid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="64" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{certificadosat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="78" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{certificado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="92" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{fechacertificacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="106" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+                                        <font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{fechaemision}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="etiqueta" x="0" y="116" width="201" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+                                        <font size="12" isBold="true"/>
+                                </textElement>
+				<text><![CDATA[Cliente:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="etiqueta" x="0" y="164" width="31" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+                                        <font size="12" isBold="true"/>
+                                </textElement>
+				<text><![CDATA[RFC:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="132" width="292" height="16"/>
+				<textElement lineSpacing="Single" markup="html">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{razonsocialreceptor}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="31" y="164" width="132" height="16"/>
+				<textElement lineSpacing="Single" markup="html">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{rfcreceptor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="296" y="132" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Regimen Fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="146" width="90" height="28"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Lugar de Expedicion:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="174" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Forma de Pago:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="188" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Metodo de Pago:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="202" width="90" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Uso de CFDI:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="296" y="216" width="90" height="14">
+					<printWhenExpression><![CDATA[$F{numerocuentapago}.length()>0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero Cuenta:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="detail" x="388" y="132" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{regimenfiscal}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="388" y="146" width="167" height="28"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{lugarexpedicion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="174" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{formapago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="188" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{metodopago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="202" width="167" height="14"/>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{usocfdi}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="388" y="216" width="167" height="14">
+					<printWhenExpression><![CDATA[$F{numerocuentapago}.length()>0]]></printWhenExpression>
+				</reportElement>
+				<textElement lineSpacing="Single">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{numerocuentapago}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="245" width="72" height="14"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Codigo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="72" y="245" width="281" height="14"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Descripcion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="353" y="245" width="50" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="403" y="245" width="69" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Precio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="472" y="245" width="83" height="14"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Importe]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="261" width="555" height="1"/>
+				<graphicElement>
+					<pen lineWidth="1.5" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="27" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="0" y="1" width="72" height="12"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{noidentificacion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="72" y="1" width="281" height="12"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.0000">
+				<reportElement style="detail" x="353" y="1" width="50" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="403" y="1" width="69" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{valorunitario}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="472" y="1" width="83" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{importe}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="72" y="13" width="281" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{impuesto}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="18" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="2" width="326" height="12"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Este documento es una representacion impresa de un CFDI.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="472" y="2" width="47" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Página]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="header" x="523" y="2" width="32" height="16"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="140" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="5" width="555" height="1"/>
+				<graphicElement>
+					<pen lineWidth="3.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+			<image>
+				<reportElement x="435" y="10" width="120" height="120"/>
+				<imageExpression class="java.awt.Image"><![CDATA[com.google.zxing.client.j2se.MatrixToImageWriter.toBufferedImage(new com.google.zxing.qrcode.QRCodeWriter().encode($F{qr}, com.google.zxing.BarcodeFormat.QR_CODE, 300, 300))]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="0" y="10" width="144" height="14"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sello Digital del CFD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="47" width="144" height="14"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sello Digital del SAT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="84" width="382" height="14"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cadena Original del Complemento de Certificacion del CFDI]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="0" y="25" width="434" height="21"/>
+				<textElement lineSpacing="Single">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{sello}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="0" y="62" width="434" height="21"/>
+				<textElement lineSpacing="Single">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{sellosat}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="detail" x="0" y="99" width="434" height="37"/>
+				<textElement lineSpacing="Single">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{cadenaoriginal}]]></textFieldExpression>
+			</textField>
+		</band>
+        </summary>
+</jasperReport>

@@ -1,0 +1,166 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Pedidos</h2>
+        <p class="lead">Pedidos Detenidos por Cr&eacute;dito</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="pedido-datos">
+                <h4 class="mb-3">Pedido</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="flpedido">Id</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="flpedido">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'flpedido');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="fecreacion">Fecha Creaci&oacute;n</label>
+                        <input type="text" class="form-control" name="fecreacion" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="vendedor">Vendedor</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="vendedor">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'vendedor');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="cliente">Cliente</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="cliente">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'cliente');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="referencia">Referencia</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="referencia">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'referencia');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Pedidos</h4>
+            <div class="row">
+                <div class="col-sm-12" id="pedidos">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <form id="pedidos-totales">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                Detenidos:
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" style="text-align: right;" name="tdetenidos" readonly>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-8">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-backorder"
+                                    onclick="autorizarPedidos(); return false;">
+                                    <span class="fa fa-asterisk"></span> Autorizar Pedido
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones"
+                                    onclick="observacionesPedido('observaciones', false); return false;">
+                                    <span class="fa fa-eye"></span> O.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-credito"
+                                    onclick="observacionesPedido('observacionescredito', true); return false;">
+                                    <span class="fa fa-eye"></span> O.C.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-regresar"
+                                    onclick="regresarPedidos(); return false;">
+                                    <span class="fa fa-backward"></span> Regresar Pedido
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cancela"
+                                    onclick="cancelarPedidos(); return false;">
+                                    <span class="fa fa-minus-square"></span> Cancelar Pedido
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="space-medium"></div>
+            <h4 class="mb-3">Cliente</h4>
+            <div class="row">
+                <div class="col-sm-12">
+                    <form id="cliente-datos">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <label>Cliente</label>
+                                <input type="text" class="form-control" name="cliente" readonly>
+                            </div>
+                            <div class="col-sm-7">
+                                <label>Nombre</label>
+                                <input type="text" class="form-control" name="nombre" readonly>
+                            </div>
+                            <div class="col-sm-3">
+                                <label>RFC</label>
+                                <input type="text" class="form-control" name="rfc" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>Saldo</label>
+                                <input type="text" class="form-control t_align_r" name="saldo" readonly>
+                            </div>
+                            <div class="col-sm-4">
+                                <label>L&iacute;mite de Cr&eacute;dito</label>
+                                <input type="text" class="form-control t_align_r" name="limitecredito" readonly>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="space-medium"></div>
+            <h4 class="mb-3">Documentos</h4>
+            <div class="row">
+                <div class="col-sm-12" id="documentos">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

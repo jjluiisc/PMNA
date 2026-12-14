@@ -1,0 +1,5 @@
+#/bin/bash
+
+/usr/local/mysql/bin/mysql -u syda -psY%_3srew quezada < quezada-web.ddl
+/usr/local/mysql/bin/mysql -u syda -psY%_3srew quezada < init-compania.sql
+

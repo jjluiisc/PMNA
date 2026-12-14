@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Comprobante" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<parameter name="logo" class="java.lang.String"/>
+	<parameter name="qr" class="java.lang.String"/>
+	<parameter name="qrInfoPagos" class="java.lang.String"/>
+	<parameter name="razonsocial_emisor" class="java.lang.String"/>
+	<parameter name="compania" class="java.lang.String"/>
+	<parameter name="rfc_emisor" class="java.lang.String"/>
+	<parameter name="regimenfiscal_emisor" class="java.lang.String"/>
+	<parameter name="direccion_emisor" class="java.lang.String"/>
+	<parameter name="emitido_emisor" class="java.lang.String"/>
+	<parameter name="razonsocial_cliente" class="java.lang.String"/>
+	<parameter name="rfc_cliente" class="java.lang.String"/>
+	<parameter name="regimenfiscal_cliente" class="java.lang.String"/>
+	<parameter name="direccion_cliente" class="java.lang.String"/>
+        <parameter name="folio" class="java.lang.String"/>
+	<parameter name="versioncfdi" class="java.lang.String"/>
+	<parameter name="foliofiscal" class="java.lang.String"/>
+	<parameter name="sellodigitalcfdi" class="java.lang.String"/>
+	<parameter name="numeroseriecertificadosello" class="java.lang.String"/>
+	<parameter name="sellodigitalsat" class="java.lang.String"/>
+	<parameter name="fechahoracertificacion" class="java.lang.String"/>
+	<parameter name="numeroseriecertificadosat" class="java.lang.String"/>
+	<parameter name="rfcpac" class="java.lang.String"/>
+        <parameter name="formapago" class="java.lang.String"/>
+	<parameter name="moneda" class="java.lang.String"/>
+	<parameter name="monto" class="java.lang.String"/>
+	<parameter name="tipocambio" class="java.lang.String"/>
+        <field name="numparcialidad" class="java.lang.String"/>
+	<field name="importesaldo_anterior" class="java.lang.String"/>
+	<field name="importesaldo_insoluto" class="java.lang.String"/>
+	<field name="idrelacionado" class="java.lang.String"/>
+	<field name="monedadr" class="java.lang.String"/>
+	<field name="equivalenciadr" class="java.lang.String"/>
+        <field name="cantidad" class="java.lang.String"/>
+	<field name="unidad" class="java.lang.String"/>
+	<field name="clave" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="descuento" class="java.lang.String"/>
+	<field name="importedescuento" class="java.lang.String"/>
+	<field name="precio" class="java.lang.String"/>
+	<field name="importe" class="java.lang.String"/>
+	<field name="importepartida" class="java.lang.String"/>
+        <field name="fecha" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="150" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="5" width="105" height="84"/>
+				<imageExpression><![CDATA[$P{logo}.toString()]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="110" y="5" width="256" height="8"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{razonsocial_emisor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="13" width="218" height="8"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{rfc_emisor}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="161" y="21" width="204" height="8"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{regimenfiscal_emisor}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="110" y="37" width="256" height="15"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{direccion_emisor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="110" y="13" width="39" height="8"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[R.F.C :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="21" width="51" height="8"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Regimen fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="29" width="50" height="8"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Domicilio fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="110" y="52" width="50" height="8"/>
+				<textElement>
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Expedido en:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="110" y="60" width="256" height="15"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{emitido_emisor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="367" y="5" width="185" height="14" forecolor="#12047A"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[COMPROBANTE DE PAGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="367" y="19" width="185" height="11"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CFDI de Pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="30" width="50" height="11"/>
+				<textElement>
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Serie y Folio: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="41" width="40" height="11"/>
+				<textElement>
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="417" y="30" width="135" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{folio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="406" y="41" width="146" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="419" y="52" width="132" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{versioncfdi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="367" y="53" width="52" height="11"/>
+				<textElement>
+					<font size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Version CFDI:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="29" y="90" width="80" height="11" forecolor="#12047A"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{rfc_cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="53" y="102" width="311" height="11" forecolor="#12047A"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{regimenfiscal_cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="181" y="90" width="284" height="11" forecolor="#12047A"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{razonsocial_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="3" y="90" width="26" height="11" forecolor="#12047A"/>
+				<textElement textAlignment="Left">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[R.F.C.:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="125" y="90" width="56" height="11" forecolor="#12047A"/>
+				<textElement textAlignment="Left">
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[RAZON SOCIAL:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="102" width="50" height="11" forecolor="#12047A"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Regimen fiscal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="114" width="96" height="11" forecolor="#12047A"/>
+				<textElement>
+					<font size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Domicilio fiscal receptor:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="3" y="125" width="550" height="16" forecolor="#12047A"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{direccion_cliente}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="92" splitType="Stretch">
+			<staticText>
+				<reportElement x="3" y="4" width="37" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="45" y="4" width="37" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Unidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="87" y="4" width="80" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Clave]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="173" y="4" width="201" height="11"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Descripcion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="383" y="4" width="40" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[% Desc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="429" y="4" width="60" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[P/U]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="492" y="4" width="60" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Importe]]></text>
+			</staticText>
+			<line>
+				<reportElement x="3" y="16" width="549" height="1"/>
+			</line>
+			<line>
+				<reportElement x="3" y="2" width="549" height="1"/>
+			</line>
+			<textField>
+				<reportElement x="45" y="19" width="37" height="16"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="19" width="80" height="16"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{clave}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="173" y="19" width="201" height="16"/>
+				<textElement textAlignment="Left">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="3" y="19" width="37" height="16"/>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="383" y="19" width="40" height="16"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descuento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="429" y="19" width="60" height="16"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="492" y="19" width="60" height="16"/>
+				<textElement textAlignment="Right">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{importe}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="3" y="38" width="549" height="12" forecolor="#B8B8B8" backcolor="#B8B8B8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="3" y="39" width="548" height="12" forecolor="#030303" backcolor="#030303"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PAGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="52" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fecha de Pago:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="113" y="52" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Forma de Pago:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="223" y="52" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Moneda:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="333" y="52" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monto:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="52" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo de Cambio:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="3" y="65" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="3" y="79" width="549" height="12" forecolor="#B8B8B8" backcolor="#B8B8B8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="3" y="79" width="548" height="12" forecolor="#030303" backcolor="#030303"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DOCUMENTOS RELACIONADOS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="113" y="65" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{formapago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="223" y="65" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{moneda}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="333" y="65" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{monto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="65" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tipocambio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="44" splitType="Stretch">
+			<staticText>
+				<reportElement x="4" y="1" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ID Documento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="15" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Moneda DR:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="3" y="41" width="549" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="113" y="15" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Equivalencia DR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="223" y="15" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Numero de Parcialidad:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="333" y="15" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Imp. Saldo Anterior:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="15" width="109" height="13"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Imp. Saldo Insoluto:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="4" y="28" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{monedadr}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="114" y="1" width="219" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{idrelacionado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="113" y="28" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{equivalenciadr}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="223" y="28" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numparcialidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="333" y="28" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{importesaldo_anterior}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="28" width="109" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{importesaldo_insoluto}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="80" splitType="Stretch">
+			<staticText>
+				<reportElement x="366" y="38" width="80" height="13"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Subtotal:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="54" width="81" height="13"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total XXX:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="446" y="38" width="106" height="13"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[0.0]]></text>
+			</staticText>
+			<line>
+				<reportElement x="366" y="53" width="180" height="1"/>
+			</line>
+			<line>
+				<reportElement x="366" y="67" width="180" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="447" y="54" width="106" height="13"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[0.0]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="113" splitType="Stretch">
+			<rectangle>
+				<reportElement x="5" y="5" width="90" height="90"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="100" y="5" width="224" height="8" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Folio Fiscal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="329" y="5" width="109" height="8"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Número de Certificado SAT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="5" width="109" height="8"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Fecha y Hora de Certificación]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="15" width="224" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{foliofiscal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="329" y="15" width="109" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numeroseriecertificadosat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="443" y="15" width="109" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fechahoracertificacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="100" y="28" width="224" height="8" backcolor="#FFFFFF"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[RFC del PAC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="329" y="28" width="109" height="8"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[Sello Digital del SAT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="28" width="109" height="8"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<text><![CDATA[SEllo Digital del CFDI]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="100" y="38" width="224" height="11"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{rfcpac}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="329" y="38" width="109" height="57"/>
+				<textElement>
+					<font size="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sellodigitalsat}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="443" y="38" width="109" height="57"/>
+				<textElement>
+					<font size="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sellodigitalcfdi}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="97" width="280" height="11"/>
+				<textElement>
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ESTE DOCUMENTO ES UNA REPRESENTACION IMPRESA DE UN CFDI.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="493" y="97" width="30" height="11"/>
+				<textElement textAlignment="Right">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="523" y="97" width="30" height="11"/>
+				<textElement textAlignment="Left">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="12" y="12" width="78" height="77"/>
+				<imageExpression><![CDATA[$P{qr}.toString()]]></imageExpression>
+			</image>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

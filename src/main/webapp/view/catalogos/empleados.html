@@ -1,0 +1,309 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Empleados</h2>
+        <p class="lead">Datos para el registro de Empleados.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="datos" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="numero">Numero</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-nuevo">
+                                    <span class="fa fa-plus"></span>
+                                </button>
+                            </div>
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-buscar">
+                                    <span class="fa fa-search" aria-hidden="true"></span>&nbsp;Buscar
+                                </button>
+                            </div>
+                            <input type="text" class="form-control" name="numero"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                El <strong>numero</strong> no puede estar vac&iacute;o.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Alta IMSS</label>
+                        <input type="date" class="form-control" name="altaimss">
+                        <div class="invalid-feedback">
+                            La <strong>fecha inicial</strong> es requerida.
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" name="estado" placeholder="" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Servicio</label>
+                        <input type="text" class="form-control" name="servicio" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Planta</label>
+                        <input type="text" class="form-control" name="planta" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Turno</label>
+                        <input type="text" class="form-control" name="turno" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Area</label>
+                        <input type="text" class="form-control" name="area" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" class="form-control text-uppercase" name="nombre" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            El <strong>Nombre</strong> es requerido.
+                        </div>
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Puesto</label>
+                        <input type="text" class="form-control" name="puesto" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Tipo puesto</label>
+                        <input type="text" class="form-control" name="tipopuesto" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Numero de caet</label>
+                        <input type="text" class="form-control" name="caet" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Salario</label>
+                        <input type="text" class="form-control" name="salario" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Prestamo monto</label>
+                        <input type="text" class="form-control" name="prestamomonto" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Prestamo faltante</label>
+                        <input type="text" class="form-control" name="prestamofaltante" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>CURP</label>
+                        <input type="text" class="form-control" name="curp" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>RFC</label>
+                        <input type="text" class="form-control" name="rfc" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Fecha de nacimiento</label>
+                        <input type="date" class="form-control" name="fechanacimiento">
+                        <div class="invalid-feedback">
+                            La <strong>fecha nacimiento</strong> es requerida.
+                        </div>
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>NSS</label>
+                        <input type="text" class="form-control" name="nss" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Domicilio</label>
+                        <input type="text" class="form-control" name="domicilio" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Ultimo grado estudios</label>
+                        <input type="text" class="form-control" name="ultimogradoestudios" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Titulo</label>
+                        <input type="text" class="form-control" name="titulo" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Cedula</label>
+                        <input type="text" class="form-control" name="cedula" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Cartilla</label>
+                        <input type="text" class="form-control" name="cartillamilitar" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Constancia antecedentes</label>
+                        <input type="text" class="form-control" name="constanciaantecedentes" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Licencia manejo</label>
+                        <input type="text" class="form-control" name="licenciamanejo" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Licencia portacion</label>
+                        <input type="text" class="form-control" name="licenciaportacion" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Pertenece licencia empresa</label>
+                        <input type="text" class="form-control" name="pertenecelicenciaempresa" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Tipo licencia empresa</label>
+                        <input type="text" class="form-control" name="tipolicenciaempresa" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Retenciones</label>
+                        <input type="text" class="form-control" name="retenciones" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Certificado medico</label>
+                        <input type="text" class="form-control" name="certificadomedico" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Tipo licencia</label>
+                        <input type="text" class="form-control" name="tiposangre" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Tipo licencia empresa</label>
+                        <input type="text" class="form-control" name="tipolicenciaempresa" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Retenciones</label>
+                        <input type="text" class="form-control" name="retenciones" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Certificado medico</label>
+                        <input type="text" class="form-control" name="certificadomedico" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Tipo licencia</label>
+                        <input type="text" class="form-control" name="tiposangre" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Banco</label>
+                        <input type="text" class="form-control" name="banco" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Numero de cuenta</label>
+                        <input type="text" class="form-control" name="cuenta" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Cuenta interbancaria</label>
+                        <input type="text" class="form-control" name="claveinterbancaria" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Correo</label>
+                        <input type="text" class="form-control" name="correo" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Telefono</label>
+                        <input type="text" class="form-control" name="telefono" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Alergias</label>
+                        <input type="text" class="form-control" name="alergias" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Enfe</label>
+                        <input type="text" class="form-control" name="enfermedades" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Contacto emergencia</label>
+                        <input type="text" class="form-control" name="contactoemergencia" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Nombre contacto emergencia</label>
+                        <input type="text" class="form-control" name="nombrecontactoemergencia" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Parentesco</label>
+                        <input type="text" class="form-control" name="parentescoprimercontacto" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Segundo contacto</label>
+                        <input type="text" class="form-control" name="segundocontactoemergencia" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Nombre segundo contacto</label>
+                        <input type="text" class="form-control" name="nombresegundocontactoemergencia" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Parentesco</label>
+                        <input type="text" class="form-control" name="parentescosegundocontacto" placeholder="" value="" >
+                    </div><!-- comment -->
+                    <div class="col-md-3">
+                        <label>Expediente</label>
+                        <input type="text" class="form-control" name="expediente" placeholder="" value="" >
+                    </div><!-- comment -->
+                </div>
+                <div class="row">
+                    
+                </div>
+                <div class="row">
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div class="row" id="comandos">
+                    <div class="col-md-12">
+                        <div class="row pull-right" style="vertical-align: bottom;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-limpiar">
+                                        <span class="fa fa-eraser" aria-hidden="true"></span>&nbsp;Limpiar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                        <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div id="notificacion">
+                    Listo.
+                </div>
+            </form>            
+        </div>
+        <div class="row">
+            <div class="col-md-12 order-md-1">
+                <form id="form-importar" class="needs-validation" novalidate action="UploadFileCsv">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>Archivo .csv</label>
+                            <input type="file" class="form-control" name="archivoimportar" required>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="space"></div>
+                    <div class="space"></div>
+                    <div id="importar-notificacion">
+                        Listo.
+                    </div>
+                </form>
+            </div>
+            <div>
+                <button type="button" class="btn btn-outline-primary" id="btn-importar">
+                    <span class="fa fa-certificate" aria-hidden="true"></span>&nbsp;Importar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

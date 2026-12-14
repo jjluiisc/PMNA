@@ -1,0 +1,117 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>An&aacute;lisis de Inventarios</h2>
+        <p class="lead">Datos para el an&aacute;lisis de inventarios.</p>
+    </div>
+    <div class="row" id="inventario">
+        <div class="col-md-12 order-md-1">
+            <form id="form-inventario" class="needs-validation" novalidate>
+                <h4 class="mb-3">Inventario</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label for="flinventario">Folio</label>
+                        <input type="text" class="form-control" name="flinventario" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-2">
+                        <label for="almacen">Almac&eacute;n</label>
+                        <input type="text" class="form-control" name="almacen" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="descripcion">Descripci&oacute;n</label>
+                        <input type="text" class="form-control" name="descripcion" placeholder="" readonly value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="feinicio">Inicio</label>
+                        <input type="text" class="form-control" name="feinicio" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="fetermino">Termino</label>
+                        <input type="text" class="form-control" name="fetermino" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-1">
+                        <label for="status">Status</label>
+                        <input type="text" class="form-control" name="status" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-1">
+                        <label for="fase">Fase</label>
+                        <input type="text" class="form-control" name="fase" placeholder="" readonly value="">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="fetermino">F.Fase</label>
+                        <input type="text" class="form-control" name="fefase" placeholder="" readonly value="">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Productos</h4>
+            <div class="row mb-2" id="filtros-analisis">
+                <div class="col-md-3">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" id="chk-con-existencia" name="conExistencia">
+                        <label class="form-check-label" for="chk-con-existencia">Solo con existencia</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" id="chk-con-diferencia" name="conDiferencia">
+                        <label class="form-check-label" for="chk-con-diferencia">Solo con diferencia del conteo</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label for="filtro-ubicacion">Ubicaci&oacute;n</label>
+                    <input type="text" class="form-control" id="filtro-ubicacion" name="ubicacion" placeholder="Filtrar ubicaci&oacute;n" value="">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12" id="productos">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <form id="analisis-totales">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button class="btn btn-outline-primary" id="btn-analiza"
+                                    onclick="mandaAnalizar(); return false;">
+                                    <span class="fa fa-pencil"></span> Analizar
+                                </button>
+                            </div>
+                            <!-- div class="col-sm-2">
+                                En Análisis:
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="text" class="form-control row-green" style="text-align: right;" name="tanalizando" readonly>
+                            </div -->
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-refresh"
+                                    onclick="actualizaDatos(); return false;">
+                                    <span class="fa fa-refresh"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

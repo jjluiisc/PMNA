@@ -1,0 +1,97 @@
+<nav class="navbar fixed-top navbar-expand-lg navbar-light bg-light" id="navTop">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerHeader"
+            aria-controls="navbarTogglerHeader" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand" href="/pmna">
+        <img alt="logo" src="img/<%=usuario.compania%>/logo-sm.png">
+    </a>
+    <div class="collapse navbar-collapse" id="navbarTogglerHeader">
+        <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+            <li class="nav-item active">
+                <a class="nav-link" href="#">Principal</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Ventas</a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" onclick="pedidos();">Ventas</a>
+                    <a class="dropdown-item" onclick="reportePedidos();">Reporte Ventas</a>
+                    <a class="dropdown-item" onclick="reporteEmpleados();">Empleados</a>
+                    <a class="dropdown-item" onclick="verificador();">Verificador</a>
+                    <!--<a class="dropdown-item" onclick="capturaCuentaPorCobrar();">Cuenta por Cobrar</a>
+                    <a class="dropdown-item" onclick="reporteCuentasporCobrar();">Reporte Cuentas por Cobrar</a>
+                    <a class="dropdown-item" onclick="reporteAclaracionesSaldoDocumento();">Aclaracion Saldo Documento Cliente</a>-->
+                </div>
+            </li>
+            <!-- comment -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Compras</a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" onclick="capturaCompras();">Compras</a>
+                    <a class="dropdown-item" onclick="capturaRecepcionMercancia();">Recepci&oacute;n de Mercanc&iacute;a</a>
+                    <!--<a class="dropdown-item" onclick="capturaDevoluciones();">Devoluciones</a>-->
+                    <a class="dropdown-item" onclick="capturaCuentaPorPagar();">Cuenta por Pagar</a>
+                </div>
+            </li>
+            <!-- comment -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Almac&eacute;n</a>
+                <div class="dropdown-menu">
+                    <!--<a class="dropdown-item" onclick="ordenesSurtido();">Ordenes de Trabajo</a>
+                    <a class="dropdown-item" onclick="traspasos();">Traspasos</a>
+                    <div class="dropdown-divider"></div>-->
+                    <a class="dropdown-item" onclick="capturaInventario();">Inventario</a>
+                    <a class="dropdown-item" onclick="reporteInventarios();">Reportes inventarios</a>
+                    <!--<div class="dropdown-divider"></div>
+                    <a class="dropdown-item" onclick="ajusteInventarios();">Ajuste de Inventario</a>
+                    <a class="dropdown-item" onclick="reporteajusteInventarios();">Reporte Ajustes de Inventario</a>-->
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Cr&eacute;dito</a>
+                <div class="dropdown-menu">
+                    <!--<a class="dropdown-item" onclick="generarFacturas();">Generar Facturas</a>
+                    <a class="dropdown-item" onclick="contenedoresSurtidoFacturados();">Ordenes Trabajo Facturadas</a>-->
+                    <a class="dropdown-item" onclick="capturaDevolucionesVenta();">Devoluciones Venta</a>
+                    <!--<a class="dropdown-item" onclick="reporteDevolucionesVenta();">Reporte Devoluciones Venta</a>
+                    <a class="dropdown-item" onclick="contenedoresSurtidoPendinteTimbre();">Contenedores Surtido Pendinte Timbre</a>-->
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Catalogos</a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" onclick="catalogoCompania();">Compa&ntilde;ia</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" onclick="catalogoDireccionesCliente();">Direcciones Cliente</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" onclick="catalogoUbicaciones();">Ubicaciones Inventarios</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" onclick="catalogoEtiquetas();">Etiquetas</a>
+                    <a class="dropdown-item" onclick="catalogoEmpleados();">Empleados</a>
+                    <a class="dropdown-item" onclick="catalogoLineas();">Lineas</a>
+                    <a class="dropdown-item" onclick="catalogoProductos();">Productos</a>
+                    <a class="dropdown-item" onclick="catalogoAlmacenes();">Almacenes</a>
+                    <!--<a class="dropdown-item" onclick="catalogoListaPrecios();">Lista de precios</a>
+                    <a class="dropdown-item" onclick="catalogoMotivosAjuste();">Motivos Ajuste</a>-->
+                    <a class="dropdown-item" onclick="catalogoPaquetes();">Paquetes</a>
+                    <!--<a class="dropdown-item" onclick="catalogoMultialmacenes();">Multialmacenes</a>-->
+                    <a class="dropdown-item" onclick="catalogoClientes();">Clientes</a>
+                    <!--<a class="dropdown-item" onclick="catalogoSurtidores();">Mec&aacute;nicos</a>
+                    <a class="dropdown-item" onclick="catalogoCamionetas();">Camionetas</a>-->
+                    <a class="dropdown-item" onclick="catalogoProveedores();">Proveedores</a>
+                    <a class="dropdown-item" onclick="catalogoConfiguracion();">Configuraci&oacute;n</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" onclick="catalogoUsuarios();">Usuarios</a>
+                    <a class="dropdown-item" onclick="catalogoPerfiles();">Perfiles</a>
+                    <a class="dropdown-item" onclick="catalogoPermisos();">Permisos</a>
+                </div>
+            </li>
+        </ul>
+        <div class="navbar-right">
+            <span class="text-sm-left"><%=usuario.nombre%>@<%=usuario.razonsocial%></span>&nbsp;
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="cerrarSesion();">
+                <span class="fa fa-user" aria-hidden="true"></span>&nbsp;&nbsp;&nbsp;Cerrar Sesi&oacute;n
+            </button>
+        </div>
+    </div>
+</nav>

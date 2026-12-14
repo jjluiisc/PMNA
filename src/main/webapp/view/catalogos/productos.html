@@ -1,0 +1,373 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Productos</h2>
+        <p class="lead">Datos para el registro de Productos.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="datos" class="needs-validation" novalidate>
+                <div class="row">
+                    <input type="hidden" name="idproducto" id="idproducto">
+                    <div class="col-sm-12">
+                        <label for="compania">Compa&ntilde;ia</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control key-input" name="compania" disabled required>
+                            </div>
+                            <input type="text" class="form-control" name="compania_razonsocial" disabled="">
+                            <div class="invalid-feedback">
+                                La <strong>Compa&ntilde;ia</strong> es requerida.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="codigo">Codigo</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-nuevo">
+                                    <span class="fa fa-plus"></span>
+                                </button>
+                            </div>
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-buscar">
+                                    <span class="fa fa-search" aria-hidden="true"></span>&nbsp;Buscar
+                                </button>
+                            </div>
+                            <input type="text" class="form-control" name="codigo"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                El <strong>Codigo</strong> no puede estar vac&iacute;o.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="clavealterna">Clave Alterna</label>
+                        <input type="text" class="form-control invalid text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_ ]/,'')" name="clavealterna" placeholder="" value="">
+                        <div class="invalid-feedback">
+                            La <strong>Clave Alterna</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="clavealternados">Clave Alterna 2</label>
+                        <input type="text" class="form-control invalid text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_ ]/,'')" name="clavealternados" placeholder="" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="clavelinea">Clave L&iacute;nea</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="clavelinea" required data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="nombrelinea" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            La <strong>Clave L&iacute;nea</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <label for="descripcioncorta">Descripci&oacute;n Comercial</label>
+                        <input type="text" class="form-control text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_ ]/,'')" name="descripcioncorta" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            La <strong>Descripci&oacute;n Comercial</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="descripcion">Descripci&oacute;n</label>
+                        <textarea class="form-control text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_ ]/,'')" style="height: 60px;" name="descripcion" placeholder="" required></textarea>
+                        <div class="invalid-feedback">
+                            La <strong>Descripci&oacute;n</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="unidadmedida">Unidad de Medida</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="unidadmedida"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                La <strong>Unidad de Medida</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="unidadventa">Unidad de Venta</label>
+                        <input type="number" class="form-control invalid" name="unidadventa" step="0.01" min="0" max="10000000000000" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                                La <strong>Unidad de Venta</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Estado</label>
+                        <select class="form-control" name="status" required>
+                            <option value="A">Activo</option>
+                            <option value="B">Baja</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            El <strong>estado</strong> es requerido.
+                        </div>
+                    </div>
+                    <input type="hidden" name="ubicacionpricipal">
+                    <!--<div class="col-md-4">
+                        <label for="ubicacionpricipal">Ubicaci&oacute;n Principal</label>
+                        <input type="text" class="form-control text-uppercase" name="ubicacionpricipal" placeholder="" value="">
+                    </div>-->
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="peso">Peso</label>
+                        <div class="input-group invalid">
+                            <input type="number" class="form-control" name="peso"  step="0.01" min="0" max="10000000000000" placeholder="" value="0">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="volumen">volumen</label>
+                        <input type="number" class="form-control invalid" name="volumen" step="0.01" min="0" max="10000000000000" placeholder="" value="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="existencia">Existencia</label>
+                        <input type="number" class="form-control text-uppercase" name="existencia" step="0.01" min="0" max="10000000000000" placeholder="" value="0" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="costopromedio">Costo Promedio</label>
+                        <div class="input-group invalid">
+                            <input type="number" class="form-control" name="costopromedio" step="0.01" min="0" max="10000000000000" placeholder="" value="0" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ultimocosto">Ultimo Costo</label>
+                        <input type="number" class="form-control invalid" name="ultimocosto" step="0.01" min="0" max="10000000000000" placeholder="" value="0" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Tipo Producto</label>
+                        <select class="form-control" name="tipoproducto" id="tipoproducto" required>
+                            <option value="P">Producto</option>
+                            <option value="S">Servicio</option>
+                            <option value="H">Herramienta</option>
+                        </select>
+                        <div class="invalid-feedback">
+                                El <strong>Tipo Producto</strong> no puede estar vac&iacute;o.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="iva">I.V.A.</label>
+                        <div class="input-group invalid">
+                            <input type="number" class="form-control t_align_r" name="iva" step="0.01" min="0" max="100" placeholder="" value="0">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ieps">IEPS</label>
+                        <input type="number" class="form-control invalid" name="ieps" step="0.01" min="0" max="100" placeholder="" value="0">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="claveunidadsat">Clave Unidad SAT</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="claveunidadsat" required data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="nombreclaveunidadsat" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                                La <strong>Clave Unidad SAT</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="claveproductoservicio">Clave Producto o Servicio SAT</label>
+                        <div class="input-group invalid">
+                            <div class="input-group invalid">
+                                <div class="input-group-prepend">
+                                    <input type="text" class="form-control text-uppercase" style="width: 100px;" name="claveproductoservicio" required data-record=''>
+                                </div>
+                                <input type="text" class="form-control text-uppercase" name="nombreclaveproductoservicio" readonly>
+                            </div>
+                            <div class="invalid-feedback">
+                                La <strong>Clave Producto o Servicio SAT</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Material Peligroso</label>
+                        <select class="form-control" name="materialpeligroso" required>
+                            <option value="1">Si</option>
+                            <option value="0">No</option>
+                            <option value="0,1">No Aplica</option>
+                        </select>
+                        <div class="invalid-feedback">
+                                El <strong>Material Peligroso</strong> no puede estar vac&iacute;o.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="clavematerialpeligroso">Clave Material Peligroso</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="clavematerialpeligroso" data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="nombreclavematerialpeligroso" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                                La <strong>Clave Material Peligroso</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="embalaje">Embalaje</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="embalaje" data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="descrpcionembalaje" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="reservada">Reservada</label>
+                        <input type="number" class="form-control invalid" name="reservada" step="0.01" min="0" max="10000000000000" placeholder="" value="0" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="minimo">M&iacute;nimo</label>
+                        <div class="input-group invalid">
+                            <input type="number" class="form-control" name="minimo" step="0.01" min="0" max="10000000000000" placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="maximo">M&aacute;ximo</label>
+                        <input type="number" class="form-control" name="maximo" step="0.01" min="0" max="10000000000000" placeholder="" value="">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="marca">Marca</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="marca"  placeholder="" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div class="row" id="comandos">
+                    <div class="col-md-12">
+                        <div class="row pull-right" style="vertical-align: bottom;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-limpiar">
+                                        <span class="fa fa-eraser" aria-hidden="true"></span>&nbsp;Limpiar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                        <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-reportes">
+                                        <span class="fa fa-print" aria-hidden="true"></span>&nbsp;Reportes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div id="notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="space"></div>
+    <div id="titulo">
+        <h2>Paquetes</h2>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+            <form id="datos-multialmacen" class="needs-validation" novalidate>
+                    <div class="col-md-12 col-sm-12 col-lg-12"></div>
+                                <div class="row">
+                                    <!--<div class="col-md-3">
+                                        <label for="almacen">Almac&eacute;n</label>
+                                        <input type="text" class="form-control invalid" name="almacen" placeholder="" value="" required>
+                                        <div class="invalid-feedback">
+                                            El <strong>Almac&eacute;n</strong> no puede estar vacio.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="ubicacion">Ubicaci&oacute;n</label>
+                                        <input type="text" class="form-control text-uppercase" name="ubicacion" placeholder="" value="">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="existencia">Existencia</label>
+                                        <div class="input-group invalid">
+                                            <input type="text" class="form-control" name="existencia"  placeholder="" value="" required>
+                                            <div class="invalid-feedback">
+                                                La <strong>Existencia</strong> no puede estar vac&iacute;a.
+                                            </div>
+                                        </div>
+                                    </div>-->
+                                    <div class="col-md-9">
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </div>
+                                    <div class="col-md-3">
+                                        <!--<label>Estado</label>
+                                        <select class="form-control" name="status" required>
+                                            <option value="AL">Alta</option>
+                                            <option value="RE">Recibido</option>
+                                            <option value="VE">Vendido</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            El <strong>Estado</strong> es requerido.
+                                        </div>-->
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="space-medium"></div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div id="grid-multialmacen">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space"></div>
+                                <div class="row" id="comandos">
+                                    <div class="col-md-12">
+                                        <div class="row pull-right" style="vertical-align: bottom;">
+                                            <div class="col-sm-12">
+                                                <!--<div>
+                                                    <button type="button" class="btn btn-outline-primary" id="btn-detail-limpiar" onclick="limpiarDetalle()">
+                                                        <span class="fa fa-eraser" aria-hidden="true" ></span>&nbsp;Limpiar
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary" id="btn-detail-guardar" onclick="guardarDetalle()">
+                                                        <span class="fa fa-save" aria-hidden="true" ></span>&nbsp;Guardar
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary" id="btn-detail-borrar" onclick="borrarDetalle()">
+                                                        <span class="fa fa-remove" aria-hidden="true" ></span>&nbsp;Borrar
+                                                    </button>
+                                                </div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space"></div>
+                                <div id="notificacion">
+                                    Listo.
+                                </div>
+                            </form>
+            
+    </div>
+</div>
+
+

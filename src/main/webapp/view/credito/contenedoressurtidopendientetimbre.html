@@ -1,0 +1,110 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Contenedores Surtido Pendientes De Timbrar</h2>
+        <p class="lead">Datos de los contenedores surtido pendientes de timbrar</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="contenedorsurtidopendientetimbre-datos">
+                <h4 class="mb-3">Contenedor Surtido</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>Fecha Pedido</label>
+                        <input type="text" class="form-control" style="text-align: right;" name="fecreacion" readonly>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control" name="referencia" readonly>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label>Pedido</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="flpedido">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'flpedido');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Documento SAE</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="documento">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'documento');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Cliente</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="cliente">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'cliente');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Contenedor Surtido</h4>
+            <div class="row">
+                <div class="col-sm-12" id="contenedoressurtidopendientetimbre">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-backorder"
+                                    onclick="reTimbreFacturadoContenedorSurtido(); return false;">
+                                    <span class="fa fa-file"></span> Intenta timbrar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-cancela"
+                                    onclick="omiteTimbreFacturadoContenedorSurtido(); return false;">
+                                    <span class="fa fa-minus-square"></span> Omitir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="invisible" id="div-detalles">
+        <div class="space"></div>
+        <hr>
+        <div class="row">
+            <div class="col-sm-12" id="detalles">
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

@@ -1,0 +1,94 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Ordenes de Trabajo</h2>
+        <p class="lead">Datos de las Ordenes de Trabajo</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="ordensurtido-datos">
+                <h4 class="mb-3">Orden Trabajo</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>Fecha Pedido</label>
+                        <input type="text" class="form-control" style="text-align: right;" name="fecreacion" readonly>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control" name="referencia" readonly>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Ordenes de Trabajo</h4>
+            <div class="row">
+                <div class="col-sm-12" id="ordenessurtido">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <form id="ordenessurtido-totales">
+                        <div class="row">
+                            <div class="col-sm-2">
+                                Pendientes:
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control" style="text-align: right;" name="tpendientes" readonly>
+                            </div>
+                            <div class="col-sm-2">
+                                Surtiendo:
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="text" class="form-control row-green" style="text-align: right;" name="tsurtiendo" readonly>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <button class="btn btn-outline-primary" id="btn-cancela"
+                                onclick="cancelarOrdenSurtido(); return false;">
+                                <span class="fa fa-minus-square"></span> Cancelar Orden Trabajo
+                            </button>
+                            <div class="btn-group" role="group">
+                                <!--<button class="btn btn-outline-primary" id="btn-reordena-ordenes-surtido"
+                                    onclick="reordenaOrdenesSurtido(); return false;">
+                                    <span class="fa fa-circle-o-notch"></span>
+                                </button>-->
+                                <!-- button class="btn btn-outline-primary" id="btn-sube-orden-surtido-primero"
+                                    onclick="subeOrdenSurtido(0); return false;">
+                                    <span class="fa fa-arrow-circle-up"></span>
+                                </button -->
+                                <!--<button class="btn btn-outline-primary" id="btn-sube-orden-surtido"
+                                    onclick="subeOrdenSurtido(); return false;">
+                                    <span class="fa fa-arrow-up"></span>
+                                </button>-->
+                                <!--<button class="btn btn-outline-primary" id="btn-baja-orden-surtido"
+                                    onclick="bajaOrdenSurtido(); return false;">
+                                    <span class="fa fa-arrow-down"></span>
+                                </button>-->
+                                <button class="btn btn-outline-primary" id="btn-refresh-orden-surtido"
+                                    onclick="actualizaOrdenesSurtido(); return false;">
+                                    <span class="fa fa-refresh"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

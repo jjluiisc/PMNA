@@ -1,0 +1,147 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Cuenta por Pagar</h2>
+        <p class="lead">Datos para la captura de Cuenta por Pagar.</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 200px;" name="proveedor" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="razonsocial" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>proveedor</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row" id="detalles">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Documentos</h4>
+            <div id="grid-master">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-pagos">
+                            <span class="fa fa-list-alt"></span> Pagos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Pagos</h4>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="form-detail" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>Proveedor:</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="proveedor" placeholder="" value="" required disabled>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Documento:</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="documento" placeholder="" value="" required disabled>
+                            </div>
+                            <div class="col-md-1">
+                                <label>F.Pago:</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="date" class="form-control" name="fepago" value="" required>
+                                <div class="invalid-feedback">
+                                    La <strong>fecha de pago</strong> es requerida.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>Pago:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="pago" placeholder="" value="0" required pattern="^\d+(?:\.\d{1,2})?$">
+                                <div class="invalid-feedback">
+                                    El <strong>precio</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Metodo Pago:</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" name="metodopago" id="metodopago">
+                                    <option value="EFECTIVO">Efectivo</option>
+                                    <option value="CHEQUE NOMINATIVO">Cheque Nominativo</option>
+                                    <option value="TRANSFERENCIA ELECTRONICA">Transferencia electr&oacute;nica de fondos</option>
+                                    <option value="TARJETA DE CREDITO">Tarjeta de cr&eacute;dito</option>
+                                    <option value="MONEDERO ELECTRONICO">Monedero electr&oacute;nico</option>
+                                    <option value="DINERO ELECTRONICO">Dinero electr&oacute;nico</option>
+                                    <option value="VALES DE DESPENSA">Vales de despensa</option>
+                                    <option value="DACION EN PAGO">Daci&oacute;n en pago</option>
+                                </select>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Referencia:</label>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control invalid text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_]/,'')" name="referencia" placeholder="" value="">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-detail-limpiar">
+                            <span class="fa fa-eraser"></span> Limpiar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-detail-guardar">
+                            <span class="fa fa-save"></span> Guardar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-detail-borrar">
+                            <span class="fa fa-trash"></span> Borrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

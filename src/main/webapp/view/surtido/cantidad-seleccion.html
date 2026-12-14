@@ -1,0 +1,38 @@
+
+<div class="container">
+    <div id="titulo">
+        <p class="lead">Seleccione la Cantidad.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="cantidad-datos" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Cantidad</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button class="btn btn-outline-primary" id="btn-cantidad-resta">
+                                    <span class="fa fa-minus"></span>
+                                </button>
+                            </div>
+                            <input type="text" class="form-control" style="width: 100px;" name="cantidad" placeholder="" value="" required pattern="^\d+(?:\.\d{1,4})?$">
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-primary" id="btn-cantidad-suma">
+                                    <span class="fa fa-plus"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback">
+                            La <strong>cantidad</strong> no puede estar vac&iacute;a.
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div id="cantidad-notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

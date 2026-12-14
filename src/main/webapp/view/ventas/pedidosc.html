@@ -1,0 +1,348 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Ventas</h2>
+        <p class="lead">Datos para el registro de Ventas.</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <input type="hidden" name="compania">
+                <input type="hidden" name="observaciones">
+                <h4 class="mb-3">Servicio</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Folio</label>
+                        <input type="text" class="form-control" name="flpedido" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Creaci&oacute;n</label>
+                        <input type="text" class="form-control" name="fecreacion" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" name="status" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Modificaci&oacute;n</label>
+                        <input type="text" class="form-control" name="femodificacion" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Vendedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="vendedor" required readonly data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="nombrevendedor" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>vendedor</strong> es requerido.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Usuario</label>
+                        <input type="text" class="form-control" name="usuario" readonly required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Cliente</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="cliente" required readonly data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="nombrecliente" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>cliente</strong> es requerido.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Pais</label>
+                        <input type="text" class="form-control" name="clavepais" readonly required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control text-uppercase" name="referencia">
+                    </div>
+                    <div class="col-md-3">
+                        <label>Validacion</label>
+                        <select class="form-control" name="validacion" disabled required>
+                            <option value="PE">Pendiente</option>
+                            <option value="DP">Detenido por Precios</option>
+                            <option value="DC">Detenido por Cr&eacute;dito</option>
+                            <option value="VA">Validado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Serie</label>
+                        <select class="form-control" name="serie" disabled required>
+                            <option value="STAND.">STAND.</option>
+                            <option value="PL">PL</option>
+                            <option value="AX">AX</option>
+                            <option value="AXB">AXB</option>
+                            <option value="CA">CA</option>
+                            <option value="CB">CB</option>
+                            <option value="CC">CC</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Documento</label>
+                        <input type="text" class="form-control" name="documento" readonly>
+                    </div>
+                    <input type="hidden" name="documento" value= "">
+                    <!-- <div class="col-md-3">
+                        <label>Documento</label>
+                        <input type="text" class="form-control" name="documento" readonly required>
+                    </div> -->
+                    <!-- <div class="col-md-3">
+                        <label>Validar Precios</label>
+                        <input type="text" class="form-control" name="validarprecios" readonly>
+                    </div> -->
+                </div>
+                <div class="row">
+                    <input type="hidden" name="prcomision" value= "0">
+                    <!-- <div class="col-md-2">
+                        <label>% Comisi&oacute;n</label>
+                        <input type="text" class="form-control t_align_r" name="prcomision" required pattern="^\d+(?:\.\d{1,2})?$">
+                        <div class="invalid-feedback">
+                            El <strong>porcentaje de comisi&oacute;n</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                        </div>
+                    </div> -->
+                    <div class="col-md-2">
+                        <label>Direcci&oacute;n</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-direccion">
+                                    <span class="fa fa-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                            <input type="text" class="form-control key-input" name="direccion" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <label>&nbsp;</label>
+                        <textarea class="form-control" name="descripcion_direccion" rows="3" readonly></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <input type="hidden" name="enlazado" value= "">
+                    <input type="hidden" name="flbackorder" value= "0">
+                    <!-- <div class="col-md-2">
+                        <label>Enlazado</label>
+                        <input type="checkbox" class="form-control" name="enlazado">
+                    </div> -->
+                    <!-- <div class="col-md-2">
+                        <label>Backorder</label>
+                        <input type="text" class="form-control" name="flbackorder" readonly>
+                    </div> -->
+                    <div class="col-md-4">
+                        <label>Mec&aacute;nico</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="almacen" readonly  data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="surtidor" >
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row" id="master-comandos">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary" id="btn-primero">
+                                <span class="fa fa-fast-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-anterior">
+                                <span class="fa fa-step-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-siguiente">
+                                <span class="fa fa-step-forward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-ultimo">
+                                <span class="fa fa-fast-forward"></span>
+                            </button>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary" id="btn-agregar">
+                                <span class="fa fa-plus-square"></span> Agregar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-guardar">
+                                <span class="fa fa-save"></span> Guardar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-borrar">
+                                <span class="fa fa-trash"></span> Borrar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-finalizar">
+                                <span class="fa fa-check-circle"></span> Finalizar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-observaciones">
+                                <span class="fa fa-eye"></span> Observaciones
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-validar">
+                                <span class="fa fa-asterisk"></span> Validar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-cancelar">
+                                <span class="fa fa-minus-square"></span> Cancelar
+                            </button>
+                            <!-- button class="btn btn-outline-primary" id="btn-imprimir">
+                                <span class="fa fa-print"></span> Imprimir
+                            </button -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Productos</h4>
+            <div class="space"></div>
+            <div class="row">
+                <button class="btn btn-outline-primary" id="btn-carga-productos-rfid"
+                        onclick="cargaProductosRFID(); return false;">
+                    <span class="fa fa-upload"></span> Cargar C&oacute;digos RFID
+                </button>
+            </div>
+            <div class="space"></div>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="form-detail" class="needs-validation" novalidate>
+                        <input type="hidden" name="clave">
+                        <input type="hidden" name="listaprecio">
+                        <input type="hidden" name="preciolista">
+                        <input type="hidden" name="flpromocion">
+                        <input type="hidden" name="tipopromocion">
+                        <input type="hidden" name="prdescuentocomercial">
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>C&oacute;digo:</label>
+                            </div>
+                            <div class="col-md-11">
+                                <input type="text" class="form-control" name="codigo" required data-record=''>
+                                <div class="invalid-feedback">
+                                    El <strong>c&oacute;digo</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <textarea class="form-control f_size_medium" style="height: 60px;" name="descripcion" readonly required></textarea>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Cantidad:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="cantidad" required pattern="^\d+(?:\.\d{1,4})?$">
+                                <div class="invalid-feedback">
+                                    La <strong>cantidad</strong> es requerida, n&uacute;mero con hasta cuatro decimales.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>P.Cte.:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="preciocliente" readonly>
+                            </div>
+                            <!-- <div class="col-md-1">
+                                <label>Promocion:</label>
+                            </div> -->
+                            <!-- <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="valorpromocion" required pattern="^\d+(?:\.\d{1,2})?$" readonly>
+                                <div class="invalid-feedback">
+                                    La <strong>promocion</strong> es requerida, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div> -->
+                            <div class="col-md-1">
+                                <label>Precio:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="precio" required pattern="^\d+(?:\.\d{1,2})?$" readonly>
+                                <div class="invalid-feedback">
+                                    El <strong>costo</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                            <div class="col-md-1">
+                                <label>% Des.:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="prdescuento" required pattern="^\d+(?:\.\d{1,2})?$" readonly>
+                                <div class="invalid-feedback">
+                                    El <strong>porcentaje de descuento</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <!-- <div>
+                                <button type="button" class="btn btn-outline-primary" id="btn-info-pedidos">
+                                    <span class="fa fa-info" aria-hidden="true"></span>&nbsp;Informaci&oacute;n
+                                </button>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary" id="btn-detail-upload" onclick="subeImagen(); return false;">
+                                    <span class="fa fa-upload"></span> Cargar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-picture" onclick="verImagen(); return false;">
+                                    <span class="fa fa-picture-o"></span> Ver
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-limpiar">
+                                    <span class="fa fa-eraser"></span> Limpiar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-guardar">
+                                    <span class="fa fa-save"></span> Guardar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-borrar">
+                                    <span class="fa fa-trash"></span> Borrar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

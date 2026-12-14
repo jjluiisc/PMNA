@@ -1,0 +1,48 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Traspaso</h2>
+        <p class="lead">Datos para agregar al Traspaso.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="form-agregar" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Almac&eacute;n Origen</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="numalmacenorigen" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="almacenorigen" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>Almac&eacute;n Origen</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Almac&eacute;n Destino</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="numalmacendestino" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="almacendestino" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>Almac&eacute;n Destino</strong> no puede estar vac&iacute;o.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div id="agregar-notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

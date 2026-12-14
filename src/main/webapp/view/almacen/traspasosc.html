@@ -1,0 +1,178 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Traspasos</h2>
+        <p class="lead">Datos para el Traspaso de mercancias</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <input type="hidden" name="compania">
+                <h4 class="mb-3">Traspaso</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Folio</label>
+                        <input type="text" class="form-control" name="fltraspaso" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Creaci&oacute;n</label>
+                        <input type="text" class="form-control" name="fecreacion" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" name="status" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Modificaci&oacute;n</label>
+                        <input type="text" class="form-control" name="femodificacion" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Almac&eacute;n Origen</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="numalmacenorigen" required readonly data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="almacenorigen" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>Almac&eacute;n Origen</strong> es requerido.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Usuario</label>
+                        <input type="text" class="form-control" name="usuario" readonly required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Almac&eacute;n Destino</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="numalmacendestino" required readonly data-record=''>
+                            </div>
+                            <input type="text" class="form-control text-uppercase" name="almacendestino" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>Almac&eacute;n Destino</strong> es requerido.
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row" id="master-comandos">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary" id="btn-agregar">
+                                <span class="fa fa-plus-square"></span> Agregar
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-guardar">
+                                <span class="fa fa-save"></span> Guardar
+                            </button>
+                            <!--<button class="btn btn-outline-primary" id="btn-finalizar">
+                                <span class="fa fa-check-circle"></span> Finalizar
+                            </button>-->
+                            <button class="btn btn-outline-primary" id="btn-validar">
+                                <span class="fa fa-asterisk"></span> Generar Traspaso
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-cancelar">
+                                <span class="fa fa-minus-square"></span> Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Productos</h4>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="form-detail" class="needs-validation" novalidate>
+                        <input type="hidden" name="clave">
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>C&oacute;digo:</label>
+                            </div>
+                            <div class="col-md-11">
+                                <input type="text" class="form-control" name="codigo" required data-record=''>
+                                <div class="invalid-feedback">
+                                    El <strong>c&oacute;digo</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <textarea class="form-control f_size_medium" style="height: 60px;" name="descripcion" readonly required></textarea>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Cantidad:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="cantidad" required pattern="^\d+(?:\.\d{1,4})?$">
+                                <div class="invalid-feedback">
+                                    La <strong>cantidad</strong> es requerida, n&uacute;mero con hasta cuatro decimales.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary" id="btn-info-pedidos">
+                                    <span class="fa fa-info" aria-hidden="true"></span>&nbsp;Informaci&oacute;n
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary" id="btn-detail-limpiar">
+                                    <span class="fa fa-eraser"></span> Limpiar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-guardar">
+                                    <span class="fa fa-save"></span> Guardar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-borrar">
+                                    <span class="fa fa-trash"></span> Borrar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

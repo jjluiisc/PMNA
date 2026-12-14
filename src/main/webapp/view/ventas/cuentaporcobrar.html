@@ -1,0 +1,113 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Cuenta por Cobrar</h2>
+        <p class="lead">Datos para la captura de Cuenta por Cobrar.</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Cliente</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 200px;" name="cliente" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="nombre" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>cliente</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Plazo</label>
+                        <input type="text" class="form-control t_align_r" name="plazo" placeholder="0" value="0" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Saldo</label>
+                        <input type="text" class="form-control t_align_r" name="saldo" placeholder="0" value="0" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>L&iacute;mite de Cr&eacute;dito</label>
+                        <input type="text" class="form-control t_align_r" name="limitecredito" placeholder="0" value="0" readonly>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row" id="detalles">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Documentos</h4>
+            <div id="grid-master">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="master-comandos">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-cfdi">
+                            <span class="fa fa-list"></span> Generar CFDI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-pago">
+                            <span class="fa fa-list-alt"></span> Pago
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-12">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-detail-pagar">
+                            <span class="fa fa-money"></span> Pagar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-detail-borrar">
+                            <span class="fa fa-trash"></span> Borrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>

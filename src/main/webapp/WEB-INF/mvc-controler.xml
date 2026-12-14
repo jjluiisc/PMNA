@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<commands>
+    <command id="IniciaSesion" name="Inicia Sesion">
+        <class-name>mx.com.quezada.web.command.IniciaSesionCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="IniciaSesionApp" name="Inicia Sesion App">
+        <class-name>mx.com.quezada.web.command.IniciaSesionAppCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Dispositivo" name="Dispositivo">
+        <class-name>mx.com.quezada.web.command.DispositivoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Parametros" name="Parametros">
+        <class-name>mx.com.quezada.web.command.ParametrosCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Companias" name="Companias">
+        <class-name>mx.com.quezada.web.command.CompaniasCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ProductosZip" name="ProductosZip">
+        <class-name>mx.com.quezada.web.command.ProductosZipCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ClavesAlternasZip" name="ClavesAlternasZip">
+        <class-name>mx.com.quezada.web.command.ClavesAlternasZipCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Producto" name="Obtiene la Informacion del Producto">
+        <class-name>mx.com.quezada.web.command.ProductoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaPrecios" name="ListaPrecios">
+        <class-name>mx.com.quezada.web.command.ListaPreciosCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaPreciosZip" name="ListaPreciosZip">
+        <class-name>mx.com.quezada.web.command.ListaPreciosZipCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="PromocionesZip" name="PromocionesZip">
+        <class-name>mx.com.quezada.web.command.PromocionesZipCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Clientes" name="Clientes">
+        <class-name>mx.com.quezada.web.command.ClientesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ClienteDirecciones" name="ClienteDirecciones">
+        <class-name>mx.com.quezada.web.command.ClienteDireccionesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="AgregarDireccionCliente" name="Agregar Direccion Cliente">
+        <class-name>mx.com.quezada.web.command.AgregarDireccionClienteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="BorrarDireccionCliente" name="Borrar Direccion Cliente">
+        <class-name>mx.com.quezada.web.command.BorrarDireccionClienteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+
+    <!-- -->
+    <command id="DocumentosCliente" name="DocumentosCliente">
+        <class-name>mx.com.quezada.web.command.ventas.DocumentosClienteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Paquetes" name="Paquetes">
+        <class-name>mx.com.quezada.web.command.ventas.PaquetesCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Productos" name="Productos">
+        <class-name>mx.com.quezada.web.command.ventas.ProductosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="BusquedaProductos" name="Busqueda de Productos">
+        <class-name>mx.com.quezada.web.command.ventas.BusquedaProductosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="BusquedaProductosDevolucion" name="Busqueda de Productos">
+        <class-name>mx.com.quezada.web.command.ventas.BusquedaProductosDevolucionCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="BusquedaProductosDevolucionVenta" name="Busqueda de Productos">
+        <class-name>mx.com.quezada.web.command.credito.BusquedaProductosDevolucionVentaCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CalculaPrecioVenta" name="Calcula Precio Venta">
+        <class-name>mx.com.quezada.web.command.ventas.CalculaPrecioVentaCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ValidarPedido" name="Valida Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.ValidarPedidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ValidarTraspaso" name="Valida Traspaso">
+        <class-name>mx.com.quezada.web.command.ValidarTraspasoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="AutorizarPreciosPedido" name="Autorizar Precios Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.AutorizarPreciosPedidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="AutorizarCreditoPedido" name="Autorizar Credito Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.AutorizarCreditoPedidoCommand</class-name>
+        <!-- session-less>true</session-less -->
+        <content-type>application/json</content-type>
+    </command>
+    <command id="RegresarPedidos" name="Regresar Pedidos">
+        <class-name>mx.com.quezada.web.command.ventas.RegresarPedidosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelarPedidos" name="Cancelar Pedidos">
+        <class-name>mx.com.quezada.web.command.ventas.CancelarPedidosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelarTraspasos" name="Cancelar Traspasos">
+        <class-name>mx.com.quezada.web.command.CancelarTraspasosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GuardarObservaciones" name="Guardar Observaciones">
+        <class-name>mx.com.quezada.web.command.ventas.GuardarObservacionesCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ValidaSubePedido" name="Valida Sube Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.ValidaSubePedidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GeneraSubePedido" name="Genera Sube Pedido Command">
+        <class-name>mx.com.quezada.web.command.ventas.GeneraSubePedidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CreaPedido" name="Crea Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.CreaPedidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="SeguimientoPedido" name="Seguimiento Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.SeguimientoPedidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="DireccionEnvioPedido" name="Direccion Envio de Pedido">
+        <class-name>mx.com.quezada.web.command.ventas.DireccionEnvioPedidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ValidaPaquete" name="Valida Paquete">
+        <class-name>mx.com.quezada.web.command.ventas.ValidaPaqueteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    
+    <!-- -->
+    <command id="GeneraFacturas" name="Genera Facturas">
+        <class-name>mx.com.quezada.web.command.credito.GeneraFacturasCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GeneraNotaVenta" name="Genera Nota de Venta">
+        <class-name>mx.com.quezada.web.command.credito.GeneraNotaVentaCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="FacturasManuales" name="Factura Manual">
+        <class-name>mx.com.quezada.web.command.credito.FacturasManualesCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaFacturaContenedorSurtido" name="Cancela la Factura del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.credito.CancelaFacturaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="EnlazarFacturas" name="Enlazar Facturas">
+        <class-name>mx.com.quezada.web.command.credito.EnlazarFacturasCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+
+    <!-- -->
+    <command id="GeneraContenedoresSurtido" name="Genera Contenedores de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.GeneraContenedoresSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaPendienteContenedorSurtido" name="Cancelar el Pendiente del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaPendienteContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CambiaContenedorSurtido" name="Cambia el Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CambiaContenedorSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ReordenaContenedoresSurtido" name="Reordena los Contenedores Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.ReordenaContenedoresSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaContenedoresSurtido" name="Lista los Contenedores Surtido Pendientes">
+        <class-name>mx.com.quezada.web.command.surtido.ListaContenedoresSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ProcesaContenedorSurtido" name="Procesa el Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.ProcesaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="VerificaContenedorSurtido" name="Verifica el Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.VerificaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaVerificacionContenedorSurtido" name="Cancela la Verificacion del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaVerificacionContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaTerminoContenedorSurtido" name="Cancela el Ternmino del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaTerminoContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="TerminaContenedorSurtido" name="Termina la Verificacion del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.TerminaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GeneraBackOrderContenedorSurtido" name="Genera Pedido de BackOrder del Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.GeneraBackOrderContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    
+
+    <command id="GeneraOrdenesSurtido" name="Genera Ordenes de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.GeneraOrdenesSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaPendienteOrdenSurtido" name="Cancelar el Pendiente de la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaPendienteOrdenSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CambiaOrdenSurtido" name="Cambia el Orden del Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CambiaOrdenSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ReordenaOrdenesSurtido" name="Reordena las Ordenes del Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.ReordenaOrdenesSurtidoCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaOrdenesSurtido" name="Lista las Ordenes de Surtido Pendientes">
+        <class-name>mx.com.quezada.web.command.surtido.ListaOrdenesSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaOrdenesTraspasoEntrantes" name="Lista las Ordenes de Traspaso Surtidos por recibir">
+        <class-name>mx.com.quezada.web.command.ListaOrdenesTraspasoEntrantesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaOrdenesTraspasoSalientes" name="Lista las Ordenes de Traspaso Asignados">
+        <class-name>mx.com.quezada.web.command.ListaOrdenesTraspasoSalientesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaOrdenesTraspasoDetalles" name="Lista las Ordenes de Traspaso Detalles">
+        <class-name>mx.com.quezada.web.command.ListaOrdenesTraspasoDetallesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>    
+    <command id="ProcesaTraspasoEntrante" name="Procesa Traspasos Entrantes">
+        <class-name>mx.com.quezada.web.command.ProcesaOrdenesTraspasoEntranteCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ProcesaTraspasoSaliente" name="Procesa Traspasos Salientes">
+        <class-name>mx.com.quezada.web.command.ProcesaOrdenesTraspasoSalienteCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>   
+    <command id="TerminaTraspasoEntrante" name="Termina el Surtido la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.TerminaTraspasoEntranteCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="TerminaOrdentraspasoSaliente" name="Termina el Surtido la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.TerminaTraspasoSalienteCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    
+      
+    <command id="ProcesaOrdenSurtido" name="Procesa la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.ProcesaOrdenSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaSurtidoOrdenSurtido" name="Cancela el Surtido de la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaSurtidoOrdenSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="TerminaOrdenSurtido" name="Termina el Surtido la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.TerminaOrdenSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="CancelaTerminoOrdenSurtido" name="Cancela el Termino de la Orden de Surtido">
+        <class-name>mx.com.quezada.web.command.surtido.CancelaTerminoOrdenSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GuardarObservacionesCS" name="Guardar Observaciones">
+        <class-name>mx.com.quezada.web.command.surtido.GuardarObservacionesCSCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+
+    <!-- -->
+    <command id="ValidaSurtidorVericador" name="Valida el Surtidor o Verificador">
+        <class-name>mx.com.quezada.web.command.surtido.ValidaSurtidorVerficadorCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="TerminaInventario" name="Termina el Inventario">
+        <class-name>mx.com.quezada.web.command.inventario.TerminaInventarioCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ValidaTerminalInventario" name="Valida Terminal el Inventario">
+        <class-name>mx.com.quezada.web.command.inventario.ValidaTerminalInventarioCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="AnalizaProductosInventario" name="Analiza Productos de Inventario">
+        <class-name>mx.com.quezada.web.command.inventario.AnalizaProductosInventarioCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ListaAnalisisInventario" name="Lista Analisis de Inventario">
+        <class-name>mx.com.quezada.web.command.inventario.ListaAnalisisInventarioCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="TerminaAnalisisInventario" name="Termina Analisis de Inventario">
+        <class-name>mx.com.quezada.web.command.inventario.TerminaAnalisisInventarioCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="OmiteTimbreFacturaContenedorSurtido" name="OmiteTimbre Factura Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.credito.OmiteTimbreFacturaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ReTimbreFacturaContenedorSurtido" name="Intentar Timbrar Factura Contenedor Surtido">
+        <class-name>mx.com.quezada.web.command.credito.ReTimbreFacturaContenedorSurtidoCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GeneraAjuste" name="Generar Ajuste Inventario">
+        <class-name>mx.com.quezada.web.command.GeneraAjusteCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Configuracion" name="Obtiene la Configuracion">
+        <class-name>mx.com.quezada.web.command.ConfiguracionCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GuardaConfiguracion" name="Guarda la Configuracion">
+        <class-name>mx.com.quezada.web.command.GuardaConfiguracionCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ReimprimePaquete" name="ReimprimePaquete">
+        <class-name>mx.com.quezada.web.command.ReimprimePaqueteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="GeneraPaquete" name="ReimprimePaquete">
+        <class-name>mx.com.quezada.web.command.GeneraPaqueteCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    
+    <command id="ObtenInventarioAlmacen" name="Obten Inventaro Almacen">
+        <class-name>mx.com.quezada.web.command.ObtenInventarioAlmacenCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="EnviaInventarioAlmacen" name="Envia Inventario Almacen">
+        <class-name>mx.com.quezada.web.command.EnviaInventarioAlmacenCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ObtenAlmacenes" name="Obten Almacenes">
+        <class-name>mx.com.quezada.web.command.ObtenAlmacenesCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="ObtenTagsRFID" name="Obten Tags RFID">
+        <class-name>mx.com.quezada.web.command.ObtenTagsRFIDCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="EnviaRecepcionAlmacen" name="Envia Recepcion Almacen">
+        <class-name>mx.com.quezada.web.command.EnviaRecepcionAlmacenCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    
+    <!-- -->
+    <command id="Registro" name="Obtiene el registro">
+        <class-name>com.atcloud.web.command.RegistroCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Catalogos" name="Obtiene los registros de Catalogos">
+        <class-name>com.atcloud.web.command.CatalogosCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="MaestroDetalle" name="Obtiene los registros de Maestro Detalle">
+        <class-name>com.atcloud.web.command.MaestroDetalleCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Lista" name="Obtiene una Lista de Registros">
+        <class-name>com.atcloud.web.command.ListaCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Coleccion" name="Obtiene una Coleccion">
+        <class-name>com.atcloud.web.command.ColeccionCommand</class-name>
+        <session-less>true</session-less>
+        <content-type>application/json</content-type>
+    </command>
+    <command id="Accion" name="Ejecuta una Accion">
+        <class-name>com.atcloud.web.command.AccionCommand</class-name>
+        <content-type>application/json</content-type>
+    </command>
+</commands>

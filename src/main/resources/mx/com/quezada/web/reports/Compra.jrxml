@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="Compra" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="446"/>
+	<property name="ireport.y" value="0"/>
+	<style name="title" lineSpacing="Single" fontSize="13" isBold="true"/>
+	<style name="header" lineSpacing="Single" fontSize="11" isBold="true"/>
+	<style name="detail" lineSpacing="Single" fontSize="9"/>
+	<parameter name="logo" class="java.lang.String"/>
+	<field name="razonsocial" class="java.lang.String"/>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="proveedor" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="linea" class="java.lang.String"/>
+	<field name="descripcionlinea" class="java.lang.String"/>
+	<field name="razonsocialproveedor" class="java.lang.String"/>
+	<field name="costo" class="java.lang.Double"/>
+	<field name="cantidad" class="java.lang.Double"/>
+	<field name="importe" class="java.lang.Double"/>
+	<field name="prdescuento" class="java.lang.Double"/>
+	<field name="descuento" class="java.lang.Double"/>
+	<field name="priva" class="java.lang.Double"/>
+	<field name="iva" class="java.lang.Double"/>
+	<field name="total" class="java.lang.Double"/>
+	<field name="flcompra" class="java.lang.Integer"/>
+	<field name="femodificacion" class="java.util.Date"/>
+	<field name="status" class="java.lang.String"/>
+	<variable name="COUNTcodigo" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{codigo}]]></variableExpression>
+	</variable>
+	<variable name="lineaCOUNTcodigo" class="java.lang.Integer" resetType="Group" resetGroup="linea" calculation="Count">
+		<variableExpression><![CDATA[$F{codigo}]]></variableExpression>
+	</variable>
+	<variable name="proveedorCOUNTcodigo" class="java.lang.Integer" resetType="Group" resetGroup="proveedor" calculation="Count">
+		<variableExpression><![CDATA[$F{codigo}]]></variableExpression>
+	</variable>
+	<variable name="SUMcantidad" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidad}]]></variableExpression>
+	</variable>
+	<variable name="lineaSUMcantidad" class="java.lang.Double" resetType="Group" resetGroup="linea" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidad}]]></variableExpression>
+	</variable>
+	<variable name="proveedorSUMcantidad" class="java.lang.Double" resetType="Group" resetGroup="proveedor" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidad}]]></variableExpression>
+	</variable>
+	<variable name="SUMimporte" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{importe}]]></variableExpression>
+	</variable>
+	<variable name="lineaSUMimporte" class="java.lang.Double" resetType="Group" resetGroup="linea" calculation="Sum">
+		<variableExpression><![CDATA[$F{importe}]]></variableExpression>
+	</variable>
+	<variable name="proveedorSUMimporte" class="java.lang.Double" resetType="Group" resetGroup="proveedor" calculation="Sum">
+		<variableExpression><![CDATA[$F{importe}]]></variableExpression>
+	</variable>
+	<variable name="SUMdescuento" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{descuento}]]></variableExpression>
+	</variable>
+	<variable name="lineaSUMdescuento" class="java.lang.Double" resetType="Group" resetGroup="linea" calculation="Sum">
+		<variableExpression><![CDATA[$F{descuento}]]></variableExpression>
+	</variable>
+	<variable name="proveedorSUMdescuento" class="java.lang.Double" resetType="Group" resetGroup="proveedor" calculation="Sum">
+		<variableExpression><![CDATA[$F{descuento}]]></variableExpression>
+	</variable>
+	<variable name="SUMiva" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{iva}]]></variableExpression>
+	</variable>
+	<variable name="lineaSUMiva" class="java.lang.Double" resetType="Group" resetGroup="linea" calculation="Sum">
+		<variableExpression><![CDATA[$F{iva}]]></variableExpression>
+	</variable>
+	<variable name="proveedorSUMiva" class="java.lang.Double" resetType="Group" resetGroup="proveedor" calculation="Sum">
+		<variableExpression><![CDATA[$F{iva}]]></variableExpression>
+	</variable>
+	<variable name="SUMtotal" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<variable name="lineaSUMtotal" class="java.lang.Double" resetType="Group" resetGroup="linea" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<variable name="proveedorSUMtotal" class="java.lang.Double" resetType="Group" resetGroup="proveedor" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<group name="proveedor" isStartNewPage="true" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{proveedor}]]></groupExpression>
+		<groupHeader>
+			<band height="40">
+				<line>
+					<reportElement x="0" y="28" width="782" height="1"/>
+					<graphicElement>
+						<pen lineWidth="1.5"/>
+					</graphicElement>
+				</line>
+				<staticText>
+					<reportElement style="title" x="0" y="10" width="72" height="18"/>
+					<textElement lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Proveedor:]]></text>
+				</staticText>
+				<textField>
+					<reportElement style="title" x="74" y="10" width="44" height="18"/>
+					<textElement textAlignment="Left" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{proveedor}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="title" x="120" y="10" width="227" height="18"/>
+					<textElement textAlignment="Left" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{razonsocialproveedor}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="41">
+				<line>
+					<reportElement x="0" y="3" width="782" height="1"/>
+					<graphicElement>
+						<pen lineWidth="1.5"/>
+					</graphicElement>
+				</line>
+				<staticText>
+					<reportElement style="header" x="256" y="6" width="70" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Productos]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="391" y="6" width="50" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Cantidad]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="441" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Importe]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="546" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Descuento]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="652" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[IVA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="717" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Total]]></text>
+				</staticText>
+				<textField pattern="#,##0">
+					<reportElement style="header" x="256" y="22" width="70" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Integer"><![CDATA[$V{proveedorCOUNTcodigo}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00">
+					<reportElement style="header" x="391" y="22" width="50" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{proveedorSUMcantidad}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="441" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{proveedorSUMimporte}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="546" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{proveedorSUMdescuento}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="651" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{proveedorSUMiva}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="717" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{proveedorSUMtotal}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="linea" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{linea}]]></groupExpression>
+		<groupHeader>
+			<band height="39">
+				<line>
+					<reportElement x="0" y="34" width="782" height="1"/>
+				</line>
+				<staticText>
+					<reportElement style="header" x="0" y="0" width="42" height="16"/>
+					<textElement lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Línea:]]></text>
+				</staticText>
+				<textField>
+					<reportElement style="header" x="43" y="0" width="29" height="16"/>
+					<textElement textAlignment="Left" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{linea}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement style="header" x="74" y="0" width="227" height="16"/>
+					<textElement textAlignment="Left" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.String"><![CDATA[$F{descripcionlinea}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement style="header" x="0" y="18" width="74" height="16"/>
+					<textElement lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Código]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="74" y="18" width="252" height="16"/>
+					<textElement lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Descripción]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="326" y="18" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Costo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="391" y="18" width="50" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Cant.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="441" y="18" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Importe]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="506" y="18" width="40" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[%Desc.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="546" y="18" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Descuento]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="611" y="18" width="40" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[%IVA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="651" y="18" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[IVA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="716" y="18" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Total]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="41">
+				<line>
+					<reportElement x="0" y="3" width="782" height="1"/>
+				</line>
+				<staticText>
+					<reportElement style="header" x="256" y="6" width="70" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Productos]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="391" y="6" width="50" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Cantidad]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="441" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Importe]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="546" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Descuento]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="652" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[IVA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="header" x="717" y="6" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single">
+						<font isBold="false"/>
+					</textElement>
+					<text><![CDATA[Total]]></text>
+				</staticText>
+				<textField pattern="#,##0">
+					<reportElement style="header" x="256" y="22" width="70" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Integer"><![CDATA[$V{lineaCOUNTcodigo}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00">
+					<reportElement style="header" x="391" y="22" width="50" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{lineaSUMcantidad}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="441" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{lineaSUMimporte}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="546" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{lineaSUMdescuento}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="652" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{lineaSUMiva}]]></textFieldExpression>
+				</textField>
+				<textField pattern="$#,##0.00">
+					<reportElement style="header" x="717" y="22" width="65" height="16"/>
+					<textElement textAlignment="Right" lineSpacing="Single"/>
+					<textFieldExpression class="java.lang.Double"><![CDATA[$V{lineaSUMtotal}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="48" splitType="Stretch">
+			<image>
+				<reportElement x="10" y="0" width="85" height="45"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{logo}.toString()]]></imageExpression>
+			</image>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="100" y="0" width="600" height="18"/>
+				<textElement textAlignment="Center" lineSpacing="Single">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="38" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="2" width="746" height="18"/>
+				<textElement textAlignment="Center" lineSpacing="Single">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Compra]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="title" x="0" y="20" width="36" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Folio:]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement style="title" x="34" y="20" width="40" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$F{flcompra}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="title" x="86" y="20" width="42" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField pattern="yyyy-MM-dd HH:mm:ss">
+				<reportElement style="title" x="128" y="20" width="151" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single"/>
+				<textFieldExpression class="java.util.Date"><![CDATA[$F{femodificacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="title" x="292" y="20" width="48" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Estado:]]></text>
+			</staticText>
+			<textField pattern="">
+				<reportElement style="title" x="340" y="20" width="40" height="16"/>
+				<textElement textAlignment="Left" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField>
+				<reportElement style="detail" x="0" y="1" width="74" height="12"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="detail" x="74" y="1" width="252" height="12"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="326" y="1" width="65" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{costo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement style="detail" x="391" y="1" width="50" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="441" y="1" width="65" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{importe}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#0.00%">
+				<reportElement style="detail" x="506" y="1" width="40" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{prdescuento}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="546" y="1" width="65" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{descuento}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#0.00%">
+				<reportElement style="detail" x="611" y="1" width="40" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{priva}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="651" y="1" width="65" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{iva}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="detail" x="716" y="1" width="65" height="12"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="18" splitType="Stretch">
+			<textField>
+				<reportElement style="header" x="0" y="2" width="159" height="16"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="header" x="681" y="2" width="47" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Pagina]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="header" x="732" y="2" width="32" height="16"/>
+				<textElement lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.String"><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="43" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="4" width="782" height="1"/>
+				<graphicElement>
+					<pen lineWidth="3.0" lineStyle="Double"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="header" x="391" y="8" width="50" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="256" y="8" width="70" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Productos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="441" y="8" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Importe]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="546" y="8" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Descuento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="652" y="8" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[IVA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="header" x="717" y="8" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single">
+					<font isBold="false"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement style="header" x="256" y="24" width="70" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Integer"><![CDATA[$V{COUNTcodigo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement style="header" x="391" y="24" width="50" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{SUMcantidad}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="header" x="441" y="24" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{SUMimporte}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="header" x="546" y="24" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{SUMdescuento}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="header" x="652" y="24" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{SUMiva}]]></textFieldExpression>
+			</textField>
+			<textField pattern="$#,##0.00">
+				<reportElement style="header" x="717" y="24" width="65" height="16"/>
+				<textElement textAlignment="Right" lineSpacing="Single"/>
+				<textFieldExpression class="java.lang.Double"><![CDATA[$V{SUMtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

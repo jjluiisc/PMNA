@@ -1,0 +1,90 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Etiquetas</h2>
+        <p class="lead">Datos de registros.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="codigo">Codigo</label>
+                    <div class="input-group invalid">
+                        <input type="text" class="form-control" name="codigo"  placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            El <strong>Codigo</strong> no puede estar vac&iacute;o.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="descripcioncorta">Descripci&oacute;n</label>
+                    <input type="text" class="form-control text-uppercase" oninput="this.value = this.value.replace(/[^a-zA-Z0-9-_ ]/,'')" name="descripcioncorta" placeholder="" value="" required>
+                    <div class="invalid-feedback">
+                        La <strong>Descripci&oacute;n Comercial</strong> es requerida.
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="clavelinea">Clave L&iacute;nea</label>
+                    <div class="input-group invalid">
+                        <div class="input-group-prepend">
+                            <input type="text" class="form-control text-uppercase" style="width: 100px;" name="clavelinea" required data-record=''>
+                        </div>
+                        <input type="text" class="form-control text-uppercase" name="nombrelinea" readonly>
+                    </div>
+                    <div class="invalid-feedback">
+                        La <strong>Clave L&iacute;nea</strong> no puede estar vac&iacute;a.
+                    </div>
+                </div>
+            </div>
+            <div class="space"></div>
+            <form class="needs-validation" novalidate>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-12" id="datos">
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="row" id="comandos">
+                    <div class="col-md-6">
+                        <div class="row pull-right">
+                            <div class="col-sm-12">
+                                <div>
+                                    <!--<button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                        <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                    </button>-->
+                                    <button type="button" class="btn btn-outline-primary" id="btn-reportes"
+                                            onclick="imprimir(); return false;">
+                                        <span class="fa fa-print" aria-hidden="true"></span>&nbsp;Imprimir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <button class="btn btn-outline-primary" id="btn-datos"
+                                onclick="verDatos(); return false;">
+                                <span class="fa fa-eye"></span> Ver Datos
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-reporte"
+                                onclick="generarPaquetes(); return false;">
+                                <span class="fa fa-print"></span> Generar Tags
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+                <div class="space"></div>
+                <div id="notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

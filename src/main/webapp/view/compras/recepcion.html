@@ -1,0 +1,285 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Recepci&oacute;n de Mercanc&iacute;a</h2>
+        <p class="lead">Datos para el registro de Recepci&oacute;n de Mercanc&iacute;a.</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <h4 class="mb-3">Compra</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Folio</label>
+                        <input type="text" class="form-control" name="flrecepcion" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Creaci&oacute;n</label>
+                        <input type="text" class="form-control" name="fecreacion" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" name="status" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Modificaci&oacute;n</label>
+                        <input type="text" class="form-control" name="femodificacion" placeholder="" value="" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="proveedor" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="proveedor_razonsocial" placeholder="" value="" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>proveedor</strong> es requerido.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Usuario</label>
+                        <input type="text" class="form-control" name="usuario" placeholder="" value="" readonly required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Compra</label>
+                        <input type="text" class="form-control" name="flcompra" placeholder="" value="" readonly required>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control text-uppercase" name="referencia" placeholder="" value="">
+                    </div>
+                    <div class="col-md-4">
+                        <label>Almacen</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="almacen" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="nombrealmacen" placeholder="" value="" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>almacen</strong> es requerido.
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row" id="master-comandos">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary" id="btn-primero">
+                                <span class="fa fa-fast-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-anterior">
+                                <span class="fa fa-step-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-siguiente">
+                                <span class="fa fa-step-forward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-ultimo">
+                                <span class="fa fa-fast-forward"></span>
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-primary" id="btn-agregar">
+                            <span class="fa fa-plus-square"></span> Agregar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-guardar">
+                            <span class="fa fa-save"></span> Guardar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-borrar">
+                            <span class="fa fa-trash"></span> Borrar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-finalizar">
+                            <span class="fa fa-check-circle"></span> Finalizar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-imprimir">
+                            <span class="fa fa-print"></span> Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Productos</h4>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="form-detail" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>C&oacute;digo:</label>
+                            </div>
+                            <div class="col-md-11 input-group">
+                                <input type="text" class="form-control text-uppercase" name="codigo" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    El <strong>c&oacute;digo</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <textarea class="form-control f_size_medium" style="height: 60px;" name="descripcion" readonly required></textarea>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Cantidad:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="cantidad" placeholder="" value="" required pattern="^\d+(?:\.\d{1,4})?$">
+                                <div class="invalid-feedback">
+                                    La <strong>cantidad</strong> es requerida, n&uacute;mero con hasta cuatro decimales.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>Costo:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="costo" placeholder="" value="" readonly required pattern="^\d+(?:\.\d{1,2})?$">
+                                <div class="invalid-feedback">
+                                    El <strong>costo</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label>% Desc.:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="prdescuento" placeholder="" value="" readonly required pattern="^\d+(?:\.\d{1,2})?$">
+                                <div class="invalid-feedback">
+                                    El <strong>porcentaje de descuento</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-detail-gastos">
+                            <span class="fa fa-money"></span> Gastos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" id="btn-detail-limpiar">
+                            <span class="fa fa-eraser"></span> Limpiar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-detail-guardar">
+                            <span class="fa fa-save"></span> Guardar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-detail-borrar">
+                            <span class="fa fa-trash"></span> Borrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="invisible" id="div-gastos">
+        <div class="space"></div>
+        <hr>
+        <div class="row">
+            <div class="col-md-10">
+                <h4 class="mb-3">Gastos</h4>
+                <form id="form-gasto" class="needs-validation" novalidate>
+                    <div class="row">
+                        <div class="col-sm-9">
+                            <label>Descripci&oacute;n</label>
+                            <input type="text" class="form-control text-uppercase" name="descripcion" required>
+                            <div class="invalid-feedback">
+                                La <strong>descripcion</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <label>Importe</label>
+                            <input type="text" class="form-control t_align_r" name="importe" required>
+                            <div class="invalid-feedback">
+                                El <strong>importe</strong> no puede estar vac&iacute;o.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-sm-12" id="grid-gastos">
+                    </div>
+                </div>
+                <div class="row" id="detail-comandos-gastos">
+                    <div class="col-sm-2">
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-primary" id="btn-quita-gasto">
+                                <span class="fa fa-minus"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-agrega-gasto">
+                                <span class="fa fa-plus"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-10">
+                        <div class="row pull-right">
+                            <div class="col-sm-12">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <form id="form-carga-gastos" class="needs-validation" novalidate action="/erp/CargaInformacion">
+                                            <input type="hidden" name="compania">
+                                            <input type="hidden" name="usuario">
+                                            <input type="hidden" name="flrecepcion">
+                                            <input type="hidden" name="tipo" value="recepciongastos">
+                                            <input type="file" class="form-control" id="archivo" name="archivo" required>
+                                            <div class="invalid-feedback">
+                                                El <strong>archivo</strong> es requerido.
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="btn-group" role="group">
+                                            <button class="btn btn-outline-primary" id="btn-ejecuta-carga-gastos">
+                                                <span class="fa fa-check"></span>&nbsp;Procesa Archivo
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

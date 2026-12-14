@@ -1,0 +1,139 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Cuenta por Cobrar</h2>
+        <p class="lead">Datos del Cobro.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="form-pago" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>Cliente:</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 200px;" name="cliente" placeholder="" value="" required readonly>
+                            </div>
+                            <input type="text" class="form-control" name="nombre" placeholder="" value="" readonly>
+                            <div class="invalid-feedback">
+                                El <strong>cliente</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label class="font-weight-bold">Forma de Pago:</label>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="formapago" value="EF" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3 pull-left">
+                                <label>Efectivo</label>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="formapago" value="TB" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3 pull-left">
+                                <label>Transferencia Bancaria</label>
+                            </div>
+                            <div class="col-md-1">
+                                <div class="form-check">
+                                    <input type="radio" class="form-check-input" style="transform: scale(1.5);" name="formapago" value="NC" required>
+                                </div>
+                            </div>
+                            <div class="col-md-3 pull-left">
+                                <label>Nota de Cr&eacute;dito</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row invisible" id="captura-datos">
+                    <div class="space"></div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="font-weight-bold"># Operaci&oacute;n:</label>
+                            <input type="text" class="form-control text-uppercase" name="numoperacion" placeholder="" value="">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="font-weight-bold">RFC Emisor:</label>
+                            <input type="text" class="form-control text-uppercase" name="rfcemisor" placeholder="" value="">
+                        </div>
+                    </div>
+                    <div class="space"></div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="font-weight-bold">Banco:</label>
+                            <input type="text" class="form-control text-uppercase" name="nombanco" placeholder="" value="">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="font-weight-bold">Cuenta:</label>
+                            <input type="text" class="form-control text-uppercase" name="ctaordenante" placeholder="" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="font-weight-bold">Fecha Pago:</label>
+                        <input type="date" class="form-control" name="fepago" value="" required>
+                        <div class="invalid-feedback">
+                            La <strong>fecha de pago</strong> es requerida.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="font-weight-bold">Total Pago:</label>
+                        <input type="text" class="form-control t_align_r" name="pago" placeholder="" value="0" required pattern="^\d+(?:\.\d{1,2})?$">
+                        <div class="invalid-feedback">
+                            El <strong>precio</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Por Aplicar:</label>
+                        <input type="text" class="form-control t_align_r" name="paplicar" placeholder="0" value="0" readonly>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="space"></div>
+                <div>
+                    <p class="lead">Documentos del Pago.</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="font-weight-bold">Documento:</label>
+                        <input type="text" class="form-control" name="documento" value="">
+                    </div>
+                    <div class="col-md-3">
+                        <label>Total:</label>
+                        <input type="text" class="form-control t_align_r" name="total" placeholder="0" value="0" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Saldo:</label>
+                        <input type="text" class="form-control t_align_r" name="saldo" placeholder="0" value="0" readonly>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Pago:</label>
+                        <input type="text" class="form-control t_align_r" name="pagod" placeholder="0" value="0">
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="grid-pagos">
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div id="pago-notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

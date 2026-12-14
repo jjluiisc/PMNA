@@ -1,0 +1,89 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Reporte de Empleados</h2>
+        <p class="lead">Datos para el Reporte</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="parametros">
+                <h4 class="mb-3">Par&aacute;metros</h4>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Numero</label>
+                        <input type="text" class="form-control t_align_r" name="numero">
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" name="nombre">
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control" name="domicilio">
+                    </div>
+                </div>
+                <div>
+                    <div class="space-medio"></div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label>Fecha alta IMSS</label>
+                            <input type="date" class="form-control" name="altaimss">
+                        </div>
+                        <div class="col-sm-4">
+                            <label>Fecha nacimiento</label>
+                            <input type="date" class="form-control" name="fechanacimiento">
+                        </div>
+                        <div class="col-sm-4">
+                            <label>NSS</label>
+                            <input type="text" class="form-control" name="nss">
+                        </div>
+                    </div>
+                    <div class="space-medio"></div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label>RFC</label>
+                            <input type="text" class="form-control t_align_r" name="rfc">
+                        </div>
+                        <div class="col-sm-4">
+                            <label>CURP</label>
+                            <input type="text" class="form-control" name="curp">
+                        </div>
+                        <div class="col-sm-4">
+                            <label>Puesto</label>
+                            <input type="text" class="form-control" name="puesto">
+                        </div>
+                    </div>
+                    <div class="space-medio"></div>
+                </div>
+                <div class="space"></div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12" id="datos">
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <div class="form-group row pull-right">
+                <div class="col-sm-12">
+                    <button class="btn btn-outline-primary" id="btn-datos"
+                        onclick="verDatos(); return false;">
+                        <span class="fa fa-eye"></span> Ver Datos
+                    </button>
+                    <!--<button class="btn btn-outline-primary" id="btn-reporte"
+                        onclick="generarReporte(); return false;">
+                        <span class="fa fa-print"></span> Generar Reporte
+                    </button>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

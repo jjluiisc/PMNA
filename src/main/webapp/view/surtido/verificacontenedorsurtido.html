@@ -1,0 +1,164 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Verifica Contenedor Surtido</h2>
+        <p class="lead">Datos para Verificar Contenedor Surtido</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="contenedorsurtido">
+                <h4 class="mb-3">Contenedor Surtido</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>Contenedor</label>
+                        <input type="text" class="form-control" name="flcontenedor" readonly data-record=''>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Fecha</label>
+                        <input type="text" class="form-control" style="text-align: right;" name="fecha" readonly>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control" name="referencia" readonly>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Pedido</label>
+                        <input type="text" class="form-control" name="flpedido" readonly>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Cliente</label>
+                        <input type="text" class="form-control" name="cliente" readonly>
+                    </div>
+                    <div class="col-sm-8">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" name="nombrecliente" readonly>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Vendedor</label>
+                        <input type="text" class="form-control" name="vendedor" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Direcci&oacute;n</label>
+                        <input type="text" class="form-control key-input" name="direccion" readonly>
+                    </div>
+                    <div class="col-md-8">
+                        <label>&nbsp;</label>
+                        <textarea class="form-control" name="descripcion_direccion" rows="3" readonly></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Contenedor Surtido</h4>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="contenedorsurtidodetalle" class="needs-validation" novalidate>
+                        <input type="hidden" name="compania">
+                        <input type="hidden" name="flcontenedor">
+                        <input type="hidden" name="fldcontenedor">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <label>Contenedor:</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control text-uppercase" name="contenedor" required>
+                                <div class="invalid-feedback">
+                                    El <strong>contenedor</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>C&oacute;digo:</label>
+                            </div>
+                            <div class="col-md-11">
+                                <input type="text" class="form-control" name="codigo" required data-record=''>
+                                <div class="invalid-feedback">
+                                    El <strong>c&oacute;digo</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <textarea class="form-control f_size_medium" style="height: 60px;" name="descripcion" readonly required></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-12" id="detalles">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-observaciones-pedido"
+                                    onclick="observacionesPedido('observaciones'); return false;">
+                                    <span class="fa fa-eye"></span> O.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-precios"
+                                    onclick="observacionesPedido('observacionesprecios'); return false;">
+                                    <span class="fa fa-eye"></span> O.P.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-credito"
+                                    onclick="observacionesPedido('observacionescredito'); return false;">
+                                    <span class="fa fa-eye"></span> O.C.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cantidad"
+                                    onclick="cantidadVerificada(); return false;">
+                                    <span class="fa fa-plus"></span> Cantidad
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-split"
+                                    onclick="agregarContenedor(); return false;">
+                                    <span class="fa fa-arrows"></span> Agrega
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-observaciones"
+                                    onclick="observacionesContenedorSurtido('observaciones'); return false;">
+                                    <span class="fa fa-eye"></span> Observaciones
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cancela"
+                                    onclick="cancelarVerificacion(); return false;">
+                                    <span class="fa fa-minus-square"></span> Cancelar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-guardar"
+                                    onclick="guardarVerificacion(); return false;">
+                                    <span class="fa fa-save"></span> Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

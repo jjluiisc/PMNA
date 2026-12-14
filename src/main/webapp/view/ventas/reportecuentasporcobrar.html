@@ -1,0 +1,119 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Comprobantes de Pago Timbrados</h2>
+        <p class="lead">Datos de los Comprobantes de Pago Timbrados</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="comprobantespago-datos">
+                <h4 class="mb-3">Comprobantes de Pago</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label>Cliente</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="cliente">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'cliente');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Documento</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="documento">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'documento');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>UUID</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="uuid">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'uuid');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Comprobantes Pago</h4>
+            <div class="row">
+                <div class="col-sm-12" id="comprobantespago">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <!--<button class="btn btn-outline-primary" id="btn-backorder"
+                                    onclick="generaBackorderContenedorSurtido(); return false;">
+                                    <span class="fa fa-file"></span> Genera Backorder
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-enlazar-facturas"
+                                    onclick="enlazarFacturas(); return false;">
+                                    <span class="fa fa-info"></span> Enlazar Facturas
+                                </button>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <!--<button class="btn btn-outline-primary" id="btn-observaciones"
+                                    onclick="observacionesContenedorSurtido('observaciones'); return false;">
+                                    <span class="fa fa-eye"></span> Observaciones
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detalles"
+                                    onclick="detallesContenedorSurtido(); return false;">
+                                    <span class="fa fa-list"></span> Detalles
+                                </button>-->
+                                <button class="btn btn-outline-primary" id="btn-print"
+                                    onclick="xmlComprobantePago(); return false;">
+                                    <span class="fa fa-print"></span> XML
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cancela"
+                                    onclick="pdfComprobantePago(); return false;">
+                                    <span class="fa fa-minus-square"></span> PDF
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-reporte"
+                                    onclick="generarReporte(); return false;">
+                                    <span class="fa fa-print"></span> Generar Reporte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="invisible" id="div-detalles">
+        <div class="space"></div>
+        <hr>
+        <div class="row">
+            <div class="col-sm-12" id="detalles">
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

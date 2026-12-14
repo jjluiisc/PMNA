@@ -1,0 +1,66 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Aclaracion de Saldo de Documento</h2>
+        <p class="lead">Datos para la Revision de Saldo de Documento</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="parametros">
+                <h4 class="mb-3">Par&aacute;metros</h4>
+                <input type="hidden" name="compania">
+                <div id="divContenedorPedidos">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label>Cliente</label>
+                            <input type="text" class="form-control t_align_r" name="cliente">
+                        </div>
+                        <div class="col-sm-4">
+                            <label>Documento</label>
+                            <input type="text" class="form-control" name="documento">
+                        </div>
+                    </div>
+                    <div class="space-medio"></div>
+                </div>
+                <div class="space"></div>
+                <div class="space"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-check">
+                            <input type="radio" class="form-check-input" name="reporte" value="detallessaldo" checked>
+                            <label class="grande">Detalles Saldo</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12" id="datos">
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <div class="form-group row pull-right">
+                <div class="col-sm-12">
+                    <button class="btn btn-outline-primary" id="btn-datos"
+                        onclick="verDatos(); return false;">
+                        <span class="fa fa-eye"></span> Ver Datos
+                    </button>
+                    <button class="btn btn-outline-primary" id="btn-reporte"
+                        onclick="generarReporte(); return false;">
+                        <span class="fa fa-print"></span> Generar Reporte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>
+

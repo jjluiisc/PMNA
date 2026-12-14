@@ -1,0 +1,112 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Multialmacenes</h2>
+        <p class="lead">Datos para el registro de Productos en los Multialmacenes.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="datos" class="needs-validation" novalidate>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="compania">Compa&ntilde;ia</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control key-input" name="compania" disabled required>
+                            </div>
+                            <input type="text" class="form-control" name="compania_razonsocial" disabled="">
+                            <div class="invalid-feedback">
+                                La <strong>Compa&ntilde;ia</strong> es requerida.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label for="codigo">C&oacute;digo</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-buscar">
+                                    <span class="fa fa-search" aria-hidden="true"></span>&nbsp;Buscar
+                                </button>
+                            </div>
+                            <input type="text" class="form-control" name="codigo"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                El <strong>C&oacute;digo</strong> no puede estar vac&iacute;o.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="almacen">Almac&eacute;n</label>
+                        <input type="text" class="form-control invalid" name="almacen" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            El <strong>Almac&eacute;n</strong> no puede estar vacio.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ubicacion">Ubicaci&oacute;n</label>
+                        <input type="text" class="form-control text-uppercase" name="ubicacion" placeholder="" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="descripcion">Descripci&oacute;n</label>
+                        <input type="text" class="form-control text-uppercase" name="descripcion" placeholder="" value="" required>
+                        <div class="invalid-feedback">
+                            La <strong>Descripci&oacute;n</strong> es requerida.
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="existencia">Existencia</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="existencia"  placeholder="" value="" required>
+                            <div class="invalid-feedback">
+                                La <strong>Existencia</strong> no puede estar vac&iacute;a.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Estado</label>
+                        <select class="form-control" name="status" required>
+                            <option value="A">Activo</option>
+                            <option value="B">Baja</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            El <strong>Estado</strong> es requerido.
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="space"></div>
+                <div class="row" id="comandos">
+                    <div class="col-md-12">
+                        <div class="row pull-right" style="vertical-align: bottom;">
+                            <div class="col-sm-12">
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-regresar" onclick="window.history.back();">
+                                        <span class="fa fa-step-backward" aria-hidden="true"></span>&nbsp;Regresar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-limpiar">
+                                        <span class="fa fa-eraser" aria-hidden="true"></span>&nbsp;Limpiar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-guardar">
+                                        <span class="fa fa-save" aria-hidden="true"></span>&nbsp;Guardar
+                                    </button>
+                                    <button type="button" class="btn btn-outline-primary" id="btn-borrar">
+                                        <span class="fa fa-remove" aria-hidden="true"></span>&nbsp;Borrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div id="notificacion">
+                    Listo.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

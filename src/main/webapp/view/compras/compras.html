@@ -1,0 +1,248 @@
+
+<div class="container">
+    <div id="titulo">
+        <h2>Compras</h2>
+        <p class="lead">Datos para el registro de Compras.</p>
+    </div>
+    <div class="row" id="lista">
+        <div class="col-md-12 order-md-1">
+            <form id="form-master" class="needs-validation" novalidate>
+                <input type="hidden" name="flrecepcion">
+                <input type="hidden" name="compradas">
+                <input type="hidden" name="recibidas">
+                <h4 class="mb-3">Compra</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Folio</label>
+                        <input type="text" class="form-control" name="flcompra" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Creaci&oacute;n</label>
+                        <input type="text" class="form-control" name="fecreacion" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" name="status" placeholder="" value="" readonly>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Modificaci&oacute;n</label>
+                        <input type="text" class="form-control" name="femodificacion" placeholder="" value="" readonly>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label>Proveedor</label>
+                        <div class="input-group invalid">
+                            <div class="input-group-prepend">
+                                <input type="text" class="form-control text-uppercase" style="width: 100px;" name="proveedor" placeholder="" value="" required>
+                            </div>
+                            <input type="text" class="form-control" name="proveedor_razonsocial" placeholder="" value="" readonly>
+                        </div>
+                        <div class="invalid-feedback">
+                            El <strong>proveedor</strong> es requerido.
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Usuario</label>
+                        <input type="text" class="form-control" name="usuario" placeholder="" value="" readonly required>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row" id="master-comandos">
+        <div class="col-md-12">
+            <div class="row pull-right">
+                <div class="col-sm-12">
+                    <div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary" id="btn-primero">
+                                <span class="fa fa-fast-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-anterior">
+                                <span class="fa fa-step-backward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-siguiente">
+                                <span class="fa fa-step-forward"></span>
+                            </button>
+                            <button class="btn btn-outline-primary" id="btn-ultimo">
+                                <span class="fa fa-fast-forward"></span>
+                            </button>
+                        </div>
+                        <!--
+                        <button class="btn btn-outline-primary" id="btn-agregar">
+                            <span class="fa fa-plus-square"></span> Agregar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-guardar">
+                            <span class="fa fa-save"></span> Guardar
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-borrar">
+                            <span class="fa fa-trash"></span> Borrar
+                        </button>
+                        -->
+                        <button class="btn btn-outline-primary" id="btn-finalizar">
+                            <span class="fa fa-check-circle"></span> RFID
+                        </button>
+                        <button class="btn btn-outline-primary" id="btn-imprimir">
+                            <span class="fa fa-print"></span> Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="mb-3">Productos</h4>
+            <div class="row">
+                <div class="col-md-12 order-md-1">
+                    <form id="form-detail" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>C&oacute;digo:</label>
+                            </div>
+                            <div class="col-md-11 input-group">
+                                <input type="text" class="form-control text-uppercase" name="codigo" placeholder="" value="" required>
+                                <div class="invalid-feedback">
+                                    El <strong>c&oacute;digo</strong> no puede estar vac&iacute;o.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-9">
+                                <textarea class="form-control f_size_medium" style="height: 60px;" name="descripcion" readonly required></textarea>
+                            </div>
+                            <div class="col-md-1">
+                                <label>Cantidad:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="cantidad" placeholder="" value="" required pattern="^\d+(?:\.\d{1,4})?$">
+                                <div class="invalid-feedback">
+                                    La <strong>cantidad</strong> es requerida, n&uacute;mero con hasta cuatro decimales.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-medium"></div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <label>Costo:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="costo" placeholder="" value="" required pattern="^\d+(?:\.\d{1,2})?$">
+                                <div class="invalid-feedback">
+                                    El <strong>costo</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <label>% Desc.:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control t_align_r" name="prdescuento" placeholder="" value="" required pattern="^\d+(?:\.\d{1,2})?$">
+                                <div class="invalid-feedback">
+                                    El <strong>porcentaje de descuento</strong> es requerido, n&uacute;mero con hasta dos decimales.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space-medium"></div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div id="grid-detail">
+            </div>
+        </div>
+    </div>
+    <div class="row" id="detail-comandos">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div>
+                                <button type="button" class="btn btn-outline-primary active" id="btn-info-compras">
+                                    <span class="fa fa-info" aria-hidden="true"></span>&nbsp;Informaci&oacute;n
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group">
+                                <!--
+                                <button class="btn btn-outline-primary" id="btn-detail-limpiar">
+                                    <span class="fa fa-eraser"></span> Limpiar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-guardar">
+                                    <span class="fa fa-save"></span> Guardar
+                                </button>
+                                -->
+                                <button class="btn btn-outline-primary" id="btn-detail-paquetes">
+                                    <span class="fa fa-align-right"></span> Paquetes
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-detail-imprimir">
+                                    <span class="fa fa-print"></span> Imprimir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="titulo">
+        <h2>Paquetes</h2>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <form id="datos-multialmacen" class="needs-validation" novalidate>
+            <div class="col-md-12 col-sm-12 col-lg-12"></div>
+            <div class="row">
+                <div class="col-md-9">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+                <div class="col-md-3"></div>
+            </div>
+            <hr>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="grid-multialmacen">
+                    </div>
+                </div>
+            </div>
+            <div class="space"></div>
+            <div class="row" id="comandos">
+                <div class="col-md-12">
+                    <div class="row pull-right" style="vertical-align: bottom;">
+                        <div class="col-sm-12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="space"></div>
+            <div id="notificacion">
+                Listo.
+            </div>
+        </form>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+</div>
+

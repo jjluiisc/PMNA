@@ -1,0 +1,103 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Generaci&oacute;n de Facturas</h2>
+        <p class="lead">Datos de las Ordenes de Trabajo Terminadas</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="contenedorsurtido-datos">
+                <h4 class="mb-3">Orden Trabajo</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <label>Fecha Servicio</label>
+                        <input type="text" class="form-control" style="text-align: right;" name="fecreacion" readonly>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>Referencia</label>
+                        <input type="text" class="form-control" name="referencia" readonly>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label>Pedido</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="flpedido">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'flpedido');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Cliente</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="cliente">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'cliente');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Orden de Trabajo</h4>
+            <div class="row">
+                <div class="col-sm-12" id="contenedoressurtido">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-observaciones-pedido"
+                                    onclick="observacionesPedido('observaciones'); return false;">
+                                    <span class="fa fa-eye"></span> O.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-precios"
+                                    onclick="observacionesPedido('observacionesprecios'); return false;">
+                                    <span class="fa fa-eye"></span> O.P.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-credito"
+                                    onclick="observacionesPedido('observacionescredito'); return false;">
+                                    <span class="fa fa-eye"></span> O.C.
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-genera-notaventa"
+                                    onclick="generaNotaVenta(); return false;">
+                                    <span class="fa fa-file-o"></span> Nota de Venta
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-genera-facturas"
+                                    onclick="generaCFDIFactura(); return false;">
+                                    <span class="fa fa-dollar"></span> Genera Facturas
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

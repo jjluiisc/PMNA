@@ -1,0 +1,173 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Inventarios</h2>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="parametrosReportes">
+                <input type="hidden" name="flinventario">
+            </form>
+            <form id="parametros">
+                <div class="space-medium"></div>
+                <div class="row">
+                    <!--<div class="col-sm-4">
+                        <label>Inventario</label>
+                        <input type="text" class="form-control" style="text-align: right;" name="flinventario" readonly>
+                    </div>-->
+                    <div class="col-sm-4">
+                        <label>Fecha</label>
+                        <div class="input-group invalid">
+                            <input type="date" class="form-control" style="text-align: right;" name="feinicio">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="button-fecha" onclick="filtroCampo();">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space"></div>
+                <div class="space"></div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">            
+            <div class="row">
+                <div class="col-sm-12" id="inventarios">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+        </div>
+    </div>    
+    <div class="space"></div>
+    
+    <div class="row" id="1er-conteo">
+        <div class="col-md-12 order-md-1">
+            <form id="form-1er-conteo" class="needs-validation" novalidate>
+                <h4 class="mb-3">1er Conteo</h4>
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="row" style="text-align: center;">
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-valuacion-1er-conteo"
+                                        onclick="valuacionInventarioConteo(1); return false;">
+                                    <span class="fa fa-money"></span> Valuaci&oacute;n Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-diferencias-1er-conteo"
+                                        onclick="diferenciasInventarioConteo(1); return false;">
+                                    <span class="fa fa-minus-square"></span> Diferencias Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 t_align_c">
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row" id="2do-conteo">
+        <div class="col-md-12 order-md-1">
+            <form id="form-2do-conteo" class="needs-validation" novalidate>
+                <h4 class="mb-3">2do Conteo</h4>
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="row" style="text-align: center;">
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-valuacion-2do-conteo"
+                                        onclick="valuacionInventarioConteo(2); return false;">
+                                    <span class="fa fa-money"></span> Valuaci&oacute;n Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-diferencias-2do-conteo"
+                                        onclick="diferenciasInventarioConteo(2); return false;">
+                                    <span class="fa fa-minus-square"></span> Diferencias Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 t_align_c">
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row" id="3er-conteo">
+        <div class="col-md-12 order-md-1">
+            <form id="form-3er-conteo" class="needs-validation" novalidate>
+                <h4 class="mb-3">3er Conteo</h4>
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="row" style="text-align: center;">
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-valuacion-3er-conteo"
+                                        onclick="valuacionInventarioConteo(3); return false;">
+                                    <span class="fa fa-money"></span> Valuaci&oacute;n Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                <button class="btn btn-outline-primary" id="btn-diferencias-3er-conteo"
+                                        onclick="diferenciasInventarioConteo(3); return false;">
+                                    <span class="fa fa-minus-square"></span> Diferencias Inventario
+                                </button>
+                            </div>
+                            <div class="col-md-3 t_align_c">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 t_align_c">
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row" id="termina">
+        <div class="col-md-10 order-md-1">
+            <form id="form-termina" class="needs-validation" novalidate>
+                <h4 class="mb-3">Termina Inventario</h4>
+                <div class="row">
+                    <div class="col-md-3 t_align_c">
+                        <button class="btn btn-outline-primary" id="btn-valuacion-inventario-final"
+                                onclick="valuacionInventarioConteo(3); return false;">
+                            <span class="fa fa-money"></span> Valuaci&oacute;n Inventario
+                        </button>
+                    </div>
+                    <div class="col-md-3 t_align_c">
+                        <button class="btn btn-outline-primary" id="btn-archivo-inventario"
+                                onclick="archivoInventario(); return false;">
+                            <span class="fa fa-file"></span> Archivo de Inventario
+                        </button>
+                    </div>
+                    <div class="col-md-3 t_align_c">
+                        
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

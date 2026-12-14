@@ -1,0 +1,128 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Traspasos</h2>
+        <p class="lead">Datos de los Traspasos entre almacenes</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="traspaso-datos">
+                <h4 class="mb-3">Traspaso</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="fltraspaso">Id</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="fltraspaso">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'fltraspaso');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="femodificacion">Fecha</label>
+                        <div class="input-group invalid">
+                            <input type="date" class="form-control" name="fecreacion">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'fecreacion');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="status">Estado</label>
+                        <div class="input-group invalid">
+                            <select class="form-control" name="status" onchange="aplicaFiltro('status');">
+                                <option value=""></option>
+                                <option value="PE">Pendientes</option>
+                                <option value="FI">Finalizados</option>
+                                <option value="RE">Realizados</option>
+                            </select>
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'status');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Traspasos</h4>
+            <div class="row">
+                <div class="col-sm-12" id="traspasos">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <form id="traspasos-totales">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                PE:
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="text" class="form-control" style="text-align: right;" name="tpe" readonly>
+                            </div>
+                            <div class="col-sm-1">
+                                AS:
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="text" class="form-control row-green" style="text-align: right;" name="tas" readonly>
+                            </div>
+                            <div class="col-sm-1">
+                                RE:
+                            </div>
+                            <div class="col-sm-2">
+                                <input type="text" class="form-control row-yellow" style="text-align: right;" name="tre" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                Pendiente
+                            </div>
+                            <div class="col-sm-3">
+                                Asignado
+                            </div>
+                            <div class="col-sm-3">
+                                Realizado
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-nuevo"
+                                    onclick="revisaTraspaso(); return false;">
+                                    <span class="fa fa-eye"></span> Revisar
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-revisa"
+                                    onclick="nuevoTraspaso(); return false;">
+                                    <span class="fa fa-plus"></span> Nuevo
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cancelar"
+                                    onclick="cancelarTraspaso(); return false;">
+                                    <span class="fa fa-minus-square"></span> Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+cd target/classes/
+jar cvf ../../quezada.jar mx/com/quezada/*
+cd ../..
+
+scp -rp quezada.jar jbecerra@unirefacciones.com.mx:.
+

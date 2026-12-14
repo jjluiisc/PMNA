@@ -1,0 +1,158 @@
+<div class="container">
+    <div id="titulo">
+        <h2>Asigna Verificaci&oacute;n</h2>
+        <p class="lead">Datos para el Inicio de Verificaci&oacute;n de Pedidos</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <form id="ordenesurtido-datos">
+                <h4 class="mb-3">Orden Surtido</h4>
+                <input type="hidden" name="compania">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <label for="flpedido">Id</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" style="text-align: right;" name="flpedido">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'flpedido');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="fecha">Fecha</label>
+                        <div class="input-group invalid">
+                            <input type="date" class="form-control" name="fecha">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'fecha');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="cliente">Cliente</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="cliente">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'cliente');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Direcci&oacute;n</label>
+                        <input type="text" class="form-control key-input" name="direccion" readonly>
+                    </div>
+                    <div class="col-md-8">
+                        <label>&nbsp;</label>
+                        <textarea class="form-control" name="descripcion_direccion" rows="3" readonly></textarea>
+                    </div>
+                </div>
+                <div class="space-medium"></div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Referencia</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="referencia">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'referencia');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Documento</label>
+                        <div class="input-group invalid">
+                            <input type="text" class="form-control" name="documento">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="filtroCampo(this, 'documento');">
+                                    <span class="fa fa-filter" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Enlazado</label>
+                        <input type="checkbox" class="form-control" name="enlazado">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div class="row">
+        <div class="col-md-12 order-md-1">
+            <h4 class="mb-3">Inicia Verificaci&oacute;n</h4>
+            <div class="row">
+                <div class="col-sm-12" id="ordenessurtido">
+                </div>
+            </div>
+            <div class="space-medium"></div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group row pull-left">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-observaciones-pedido"
+                                    onclick="observacionesPedido('observaciones'); return false;">
+                                    <span class="fa fa-eye"></span> O.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-precios"
+                                    onclick="observacionesPedido('observacionesprecios'); return false;">
+                                    <span class="fa fa-eye"></span> O.P.
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-observaciones-credito"
+                                    onclick="observacionesPedido('observacionescredito'); return false;">
+                                    <span class="fa fa-eye"></span> O.C.
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-8">
+                    <div class="form-group row pull-right">
+                        <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-outline-primary" id="btn-detalles"
+                                    onclick="detalleOrdenSurtido(); return false;">
+                                    <span class="fa fa-list"></span> Detalles Orden Surtido
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-cancela"
+                                    onclick="cancelarOrdenSurtido(); return false;">
+                                    <span class="fa fa-list"></span> Cancelar Orden Surtido
+                                </button>
+                                <button class="btn btn-outline-primary" id="btn-equipo-verificacion"
+                                    onclick="enviaVerficadorAsignado(); return false;">
+                                    <span class="fa fa-send"></span> Asignar Equipo Verificaci&oacute;n
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="invisible" id="div-detalles">
+        <div class="space"></div>
+        <hr>
+        <div class="row">
+            <div class="col-sm-12" id="detalles">
+            </div>
+        </div>
+    </div>
+    <div class="space"></div>
+    <div id="notificacion">
+        Listo.
+    </div>
+    <div class="space"></div>
+</div>
